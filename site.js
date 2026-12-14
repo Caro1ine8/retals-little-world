@@ -1,80 +1,147 @@
-const $=id=>document.getElementById(id);
-const TXT={
-en:{stages:["THE ENTRANCE","THE BIRTHDAY ROOM","YOUR OWN LITTLE WORLD","THE SECRET GARDEN","THE THREE CHALLENGES","THE LITTLE PAUSE","THE FINAL SURPRISE"],welcome:"WELCOME, BIRTHDAY GIRL",subtitle:"your own little birthday adventure",open:"OPEN YOUR BIRTHDAY SURPRISE",ready:"ARE YOU READY, RETAL?",play:"LET'S PLAY!",cake:"Tap each candle to blow it out",next:"NEXT",back:"BACK",find:"Find the five hidden stars",stars:"STARS",allStars:"You found every star!",gate:"THE GATE IS OPEN!",gifts:"Open all three gifts",map:"THE MAGIC MAP",potion:"THE LUCKY POTION",key:"THE SECRET KEY",challengeMap:"Follow the map to the bridge",challengeFlower:"Choose the flower that matches the potion",challengeLock:"Find the lock that matches your key",pause:"Take a little moment for yourself",continue:"CONTINUE",letter:"A LITTLE LETTER FOR YOU",openLetter:"OPEN THE LETTER",playAgain:"PLAY AGAIN",hint:"HINT",bag:"Your little bag",empty:"Your bag is waiting for treasures",restart:"RESTART",confirmRestart:"Start the adventure again? Your saved progress will be cleared.",yes:"YES, RESTART",cancel:"CANCEL",wrong:"Not this one — try another!",cakeDone:"All the candles are out!",needStars:"Find all five stars before opening the gate.",needTools:"Collect all three gifts first.",complete:"LEVEL COMPLETED!",hintStar:"A star is hiding near the",hintMap:"Follow the path with the tiny glowing stars. It leads to the little bridge.",hintPotion:"Look for the flower with the same lilac glow as your lucky potion.",hintKey:"Look for the lock with the little moon-shaped mark.",hintCake:"Tap the little flames above the cake — one by one.",hintGift:"Open each of the three gift boxes to collect your tools.",hintPause:"This is your little rest. Take your time, then continue.",hintFinal:"The last surprise is waiting inside the envelope."},
-ar:{stages:["البداية","غرفة عيد الميلاد","عالمك الخاص","الحديقة السرية","التحديات الثلاثة","استراحة صغيرة","المفاجأة الأخيرة"],welcome:"أهلًا بكِ يا صاحبة عيد الميلاد",subtitle:"مغامرتك الصغيرة الخاصة بعيد ميلادك",open:"افتحي مفاجأة عيد ميلادك",ready:"هل أنتِ مستعدة يا ريتال؟",play:"لنبدأ!",cake:"اضغطي على كل شمعة حتى تنطفئ",next:"التالي",back:"رجوع",find:"اكتشفي النجوم الخمس المخفية",stars:"نجوم",allStars:"لقد وجدتِ كل النجوم!",gate:"البوابة مفتوحة!",gifts:"افتحي الهدايا الثلاث",map:"الخريطة السحرية",potion:"الجرعة المحظوظة",key:"المفتاح السري",challengeMap:"اتبعي الخريطة للوصول إلى الجسر",challengeFlower:"اختاري الزهرة التي تطابق الجرعة",challengeLock:"اعثري على القفل الذي يطابق مفتاحك",pause:"خذي لحظة صغيرة لنفسك",continue:"متابعة",letter:"رسالة صغيرة لكِ",openLetter:"افتحي الرسالة",playAgain:"العبِي مرة أخرى",hint:"مساعدة",bag:"حقيبتك الصغيرة",empty:"حقيبتك تنتظر كنوزك",restart:"إعادة",confirmRestart:"هل تريدين بدء المغامرة من جديد؟ سيتم مسح تقدمك المحفوظ.",yes:"نعم، ابدئي من جديد",cancel:"إلغاء",wrong:"مو هذا الاختيار، جرّبي مرة ثانية!",cakeDone:"انطفأت كل الشموع!",needStars:"اجمعي النجوم الخمس أولًا حتى تفتح البوابة.",needTools:"اجمعي الهدايا الثلاث أولًا.",complete:"أكملتِ المرحلة!",hintStar:"هناك نجمة مختبئة بالقرب من",hintMap:"اتبعي الطريق الذي تلمع عليه النجوم الصغيرة؛ فهو يقود إلى الجسر.",hintPotion:"ابحثي عن الزهرة التي يحيط بها بريق بلون الجرعة البنفسجي.",hintKey:"ابحثي عن القفل الذي يحمل علامة الهلال الصغيرة.",hintCake:"اضغطي على اللهب الصغير فوق الكعكة، شمعة بعد شمعة.",hintGift:"افتحي صناديق الهدايا الثلاثة لتحصلي على أدواتك.",hintPause:"هذه استراحتك الصغيرة. خذي وقتك ثم تابعي.",hintFinal:"مفاجأتك الأخيرة تنتظرك داخل الظرف."}
+const $ = id => document.getElementById(id);
+const COPY = {
+ en:{
+  stages:["THE ENTRANCE","THE BIRTHDAY ROOM","YOUR OWN LITTLE WORLD","THE SECRET GARDEN","THE THREE CHALLENGES","THE LITTLE PAUSE","THE FINAL SURPRISE"],
+  welcome:"WELCOME, BIRTHDAY GIRL",subtitle:"your own little birthday adventure",open:"OPEN YOUR BIRTHDAY SURPRISE",ready:"ARE YOU READY, RETAL?",play:"LET'S PLAY!",
+  cakeTitle:"THE BIRTHDAY ROOM",cakeInstruction:"Tap the cake!",candles:"CANDLES LEFT",next:"NEXT",back:"BACK",
+  worldTitle:"YOUR OWN LITTLE WORLD",worldInstruction:"Find the hidden stars!",stars:"STARS",found:"You found a star!",allStars:"All stars collected!",gate:"THE GATE IS OPEN!",
+  gardenTitle:"THE SECRET GARDEN",choose:"Choose your surprise!",openAll:"Open all three gifts!",map:"THE MAGIC MAP",potion:"THE LUCKY POTION",key:"THE SECRET KEY",allTools:"All tools collected!",
+  challengeTitle:"THE THREE CHALLENGES",mapTask:"Choose the right path",flowerTask:"Choose the right flower",lockTask:"Choose the right lock",wrong:"Wrong choice. Try again.",mapHint:"Look for the path that sparkles with tiny stars.",flowerHint:"Look closely at the flowers; one of them sparkles a little.",lockHint:"One of the locks has the same symbol as your key.",
+  pauseTitle:"THE LITTLE PAUSE",pauseText:"Take a little moment for yourself.",continue:"CONTINUE",
+  finalTitle:"THE FINAL SURPRISE",letterTitle:"A LITTLE LETTER FOR YOU",openLetter:"OPEN THE LETTER",playAgain:"PLAY AGAIN",
+  hintCake:"Tap each candle flame individually to put it out.",hintWorld:"Rainbow Dash and Buttercup can help you find the hidden stars. Press Help if you need a clue.",hintGarden:"Open each of the three gift boxes to collect all three tools.",hintMap:"Look for the path that sparkles with tiny stars.",hintPotion:"Look closely at the flowers; one of them sparkles a little.",hintKey:"One of the locks has the same symbol as your key.",hintPause:"There is nothing to solve here. Take your time, then continue.",hintFinal:"Tap the envelope to open your letter.",
+  bagTitle:"YOUR LITTLE BAG",bagEmpty:"Your bag is waiting for treasures.",restart:"RESTART",restartText:"Start the adventure again? Your saved progress will be cleared.",yes:"YES, RESTART",cancel:"CANCEL",completed:"LEVEL COMPLETED!"
+ },
+ ar:{
+  stages:["البداية","غرفة عيد الميلاد","عالمك الخاص","الحديقة السرية","التحديات الثلاثة","استراحة صغيرة","المفاجأة الأخيرة"],
+  welcome:"أهلًا بكِ يا صاحبة عيد الميلاد",subtitle:"مغامرتك الصغيرة الخاصة بعيد ميلادك",open:"افتحي مفاجأة عيد ميلادك",ready:"هل أنتِ مستعدة يا ريتال؟",play:"لنبدأ!",
+  cakeTitle:"غرفة عيد الميلاد",cakeInstruction:"اضغطي على الكعكة!",candles:"الشموع المتبقية",next:"المرحلة التالية",back:"رجوع",
+  worldTitle:"عالمك الخاص",worldInstruction:"اكتشفي النجوم المخفية!",stars:"نجوم",found:"لقد وجدتِ نجمة!",allStars:"جمعتِ كل النجوم!",gate:"البوابة مفتوحة!",
+  gardenTitle:"الحديقة السرية",choose:"اختاري مفاجأتك!",openAll:"افتحي الهدايا الثلاث!",map:"الخريطة السحرية",potion:"الجرعة المحظوظة",key:"المفتاح السري",allTools:"جمعتِ كل الأدوات!",
+  challengeTitle:"التحديات الثلاثة",mapTask:"اختاري الطريق الصحيح",flowerTask:"اختاري الزهرة الصحيحة",lockTask:"اختاري القفل الصحيح",wrong:"ليس هذا الاختيار الصحيح، حاولي مرة أخرى.",mapHint:"ابحثي عن الطريق الذي تتلألأ عليه النجوم الصغيرة.",flowerHint:"تأملي الأزهار جيدًا؛ إحداها تتلألأ قليلًا.",lockHint:"أحد الأقفال يحمل الرمز نفسه الموجود على مفتاحك.",
+  pauseTitle:"استراحة صغيرة",pauseText:"خذي لحظة صغيرة لنفسك.",continue:"متابعة",
+  finalTitle:"المفاجأة الأخيرة",letterTitle:"رسالة صغيرة لكِ",openLetter:"افتحي الرسالة",playAgain:"العبي مرة أخرى",
+  hintCake:"اضغطي على كل شمعة وحدها حتى ينطفئ لهبها.",hintWorld:"رينبو داش وباتركَب يقدران يساعدونج في العثور على النجوم. اضغطي مساعدة إذا احتجتِ تلميحًا.",hintGarden:"افتحي صناديق الهدايا الثلاثة لتحصلي على الأدوات الثلاث.",hintMap:"ابحثي عن الطريق الذي تتلألأ عليه النجوم الصغيرة.",hintPotion:"تأملي الأزهار جيدًا؛ إحداها تتلألأ قليلًا.",hintKey:"أحد الأقفال يحمل الرمز نفسه الموجود على مفتاحك.",hintPause:"ما في أي لغز هنا. خذي وقتج وبعدها تابعي.",hintFinal:"اضغطي على الظرف لفتح رسالتج.",
+  bagTitle:"حقيبتك الصغيرة",bagEmpty:"حقيبتك تنتظر كنوزك.",restart:"إعادة من البداية",restartText:"هل تريدين بدء المغامرة من جديد؟ سيتم مسح تقدمك المحفوظ.",yes:"نعم، ابدئي من جديد",cancel:"إلغاء",completed:"أكملتِ المرحلة!"
+ }
 };
-let lang="en",stage=0,stars=new Set(),tools=new Set(),candles=new Set(),gifts=new Set(),challenge=0,done=new Set(),letterOpen=false,coverStep=0;
-const t=k=>TXT[lang][k]??k;
-function save(){localStorage.setItem("retalAdventureV2",JSON.stringify({lang,stage,stars:[...stars],tools:[...tools],candles:[...candles],gifts:[...gifts],challenge,done:[...done],letterOpen,coverStep}))}
-function load(){try{let x=JSON.parse(localStorage.getItem("retalAdventureV2"));if(x){lang=x.lang||"en";stage=x.stage||0;stars=new Set(x.stars||[]);tools=new Set(x.tools||[]);candles=new Set(x.candles||[]);gifts=new Set(x.gifts||[]);challenge=x.challenge||0;done=new Set(x.done||[]);letterOpen=!!x.letterOpen;coverStep=x.coverStep||0}}catch(e){}}
-function showToast(s){$("toast").textContent=s;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2100)}
-function setLanguage(l){lang=l;document.body.dir=l==="ar"?"rtl":"ltr";document.documentElement.lang=l;$("language").classList.add("hidden");$("game").classList.remove("hidden");render();save()}
-function tag(){return `<div class="scene-tag">${String(stage+1).padStart(2,"0")} / 07</div>`}
-function button(id,label){return `<button class="primary" id="${id}">${label}</button>`}
+let lang="en", stage=0, coverStep=0, candles=new Set(), stars=new Set(), gifts=new Set(), tools=new Set(), challenge=0, completed=new Set(), letterOpen=false, hintVisible=false;
+const saveKey="retalBirthdayWorld_v3";
+const t=k=>COPY[lang][k] ?? k;
+const stageIds=["entrance","birthday","world","garden","challenges","pause","final"];
+function save(){localStorage.setItem(saveKey,JSON.stringify({lang,stage,coverStep,candles:[...candles],stars:[...stars],gifts:[...gifts],tools:[...tools],challenge,completed:[...completed],letterOpen}));}
+function restore(){try{const d=JSON.parse(localStorage.getItem(saveKey));if(d){lang=d.lang||"en";stage=d.stage||0;coverStep=d.coverStep||0;candles=new Set(d.candles||[]);stars=new Set(d.stars||[]);gifts=new Set(d.gifts||[]);tools=new Set(d.tools||[]);challenge=d.challenge||0;completed=new Set(d.completed||[]);letterOpen=!!d.letterOpen;}}catch(e){}}
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.add("hidden"),2100);}
+function openModal(html){$("modal-content").innerHTML=html;$("modal").classList.remove("hidden");}
+function closeModal(){$("modal").classList.add("hidden");}
+function canNext(){if(stage===1)return candles.size===3;if(stage===2)return stars.size===5;if(stage===3)return gifts.size===3;if(stage===4)return challenge===3;return true;}
+function completeStage(){completed.add(stage);save();}
+function go(n){stage=Math.max(0,Math.min(6,n));hintVisible=false;$("character-hint").classList.add("hidden");render();save();}
+function setLanguage(value){lang=value;document.documentElement.lang=lang;document.body.dir=lang==="ar"?"rtl":"ltr";$("language-screen").classList.add("hidden");$("game").classList.remove("hidden");render();save();}
+function tag(){return `<div class="scene-label">${lang==="ar"?"المرحلة":"LEVEL"} ${String(stage+1).padStart(2,"0")} / 07</div>`;}
+function button(id,label){return `<button class="primary-button" id="${id}">${label}</button>`;}
+function updateHUD(){
+ $("hud-level").textContent=`LEVEL ${String(stage+1).padStart(2,"0")}`;
+ $("hud-title").textContent=COPY[lang].stages[stage];
+ $("progress-fill").style.width=(completed.size/7*100)+"%";
+ $("progress-count").textContent=`${completed.size} / 7`;
+ $("progress-caption").textContent=lang==="ar"?"تقدم المغامرة":"YOUR BIRTHDAY ADVENTURE";
+ $("inventory-count").textContent=tools.size;
+ $("language-toggle").textContent=lang==="ar"?"EN":"عربي";
+ $("back").disabled=stage===0;
+ $("back").querySelector("[data-text]").textContent=t("back");
+ $("next").querySelector("[data-text]").textContent=stage===6?t("playAgain"):t("next");
+ $("next").disabled=!canNext();
+ $("restart").textContent=t("restart");
+}
 function render(){
- const scene=$("scene"),host=$("scene-content");scene.className="scene scene-"+["entrance","birthday","world","garden","challenges","pause","final"][stage];
- $("level-no").textContent=String(stage+1).padStart(2,"0");$("level-kicker").textContent="LEVEL "+String(stage+1).padStart(2,"0");$("level-name").textContent=TXT[lang].stages[stage];$("progress-fill").style.width=(done.size/7*100)+"%";$("progress-count").textContent=done.size+" / 7";$("progress-label").textContent=lang==="ar"?"تقدم المغامرة":"YOUR ADVENTURE";$("bag-count").textContent=tools.size;
- $("back").disabled=stage===0;$("back").querySelector("[data-i18n]").textContent=t("back");$("next").querySelector("[data-i18n]").textContent=stage===6?t("playAgain"):t("next");$("lang-toggle").textContent=lang==="ar"?"EN":"عربي";
- $("next").disabled=!canNext();$("hint-panel").classList.add("hidden");
- if(stage===0)renderEntrance(host);
- if(stage===1)renderBirthday(host);
- if(stage===2)renderWorld(host);
- if(stage===3)renderGarden(host);
- if(stage===4)renderChallenges(host);
- if(stage===5)renderPause(host);
- if(stage===6)renderFinal(host);
+ const scene=$("scene"),host=$("scene-content");
+ scene.className="scene scene-"+stageIds[stage];
+ $("character-hint").classList.add("hidden");
+ updateHUD();
+ [renderEntrance,renderBirthday,renderWorld,renderGarden,renderChallenges,renderPause,renderFinal][stage](host);
  save();
 }
-function canNext(){if(stage===1)return candles.size===3;if(stage===2)return stars.size===5;if(stage===3)return tools.size===3;if(stage===4)return challenge===3;return true}
-function renderEntrance(h){h.innerHTML=`${tag()}<div class="entrance-art">✦　♡　✧　🎀　✧</div><h1>${coverStep===0?t("welcome"):t("ready")}</h1><p>${coverStep===0?t("subtitle"):"Retal, your little world is ready."}</p>${button("cover-action",coverStep===0?t("open"):t("play"))}`;$("cover-action").onclick=()=>{if(!coverStep){coverStep=1;render()}else{done.add(0);go(1)}}}
+function renderEntrance(h){
+ h.innerHTML=`<div class="entrance-frame"></div><div class="entrance-stars"></div>${tag()}<div class="entrance-bow"><span></span></div><h1 class="entrance-copy">${coverStep===0?t("welcome"):t("ready")}</h1><p class="entrance-small">${coverStep===0?t("subtitle"):"Retal, your own little world is waiting."}</p>${button("entrance-action",coverStep===0?t("open"):t("play"))}`;
+ $("entrance-action").onclick=()=>{if(coverStep===0){coverStep=1;render();}else{completeStage();go(1);}};
+}
 function renderBirthday(h){
- h.innerHTML=`${tag()}<h1>${TXT[lang].stages[1]}</h1><p>${t("cake")}</p><div class="birthday-room"><div class="window"></div><div class="balloons">🎈　🎀　🎈</div><div class="table"></div><div class="cake"><div class="candle-row">${[0,1,2].map(i=>`<button class="candle ${candles.has(i)?"out":""}" data-candle="${i}" aria-label="candle ${i+1}"><span class="flame"></span></button>`).join("")}</div><div class="cake-top"></div><div class="cake-layer"></div><div class="cake-bow">🎀</div></div></div><p style="position:relative;z-index:5;margin-top:auto">${candles.size===3?t("cakeDone"):""}</p>`;
- h.querySelectorAll("[data-candle]").forEach(b=>b.onclick=()=>{candles.add(+b.dataset.candle);b.classList.add("out");if(candles.size===3){showToast(t("cakeDone"));$("next").disabled=false}save()});
+ const candlesHtml=[0,1,2,3,4,5].map(i=>`<button class="candle ${candles.has(i)?"is-out":""}" data-candle="${i}" aria-label="Candle ${i+1}"><span class="flame"></span></button>`).join("");
+ h.innerHTML=`<div class="birthday-wall"><div class="wall-panel"></div><div class="arch-window"></div><div class="wall-swag"></div><div class="balloon-cluster"><i class="balloon b1"></i><i class="balloon b2"></i><i class="balloon b3"></i></div></div><div class="floor"></div>${tag()}<h1 class="scene-heading">${t("cakeTitle")}</h1><p class="scene-subtitle">${t("cakeInstruction")}</p><div class="cake-table"></div><div class="cake-stand"></div><div class="cake"><div class="candle-row">${candlesHtml}</div><div class="cake-top"></div><div class="cake-base"></div><div class="cake-decoration"></div></div><div class="candle-counter">${6-candles.size} ${t("candles")}</div>`;
+ h.querySelectorAll("[data-candle]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.candle);if(!candles.has(i)){candles.add(i);b.classList.add("is-out");h.querySelector(".candle-counter").textContent=`${6-candles.size} ${t("candles")}`;if(candles.size===6){completeStage();toast(lang==="ar"?"أصبحت الكعكة جاهزة!":"The cake is ready!");}updateHUD();save();}}));
 }
+const starPositions=[[12,16],[74,10],[34,38],[83,55],[52,74]];
+function characterHint(){
+ const ar=lang==="ar";
+ const r=ar?"./rainbow-dash.png":"./rainbow-dash.png";
+ const b="./buttercup.png";
+ const html=ar
+ ?`<img src="${r}" alt=""><strong>رينبو داش</strong><br>النجوم قريبة! شوفي حول الأشجار والغيوم.`
+ :`<img src="${r}" alt=""><strong>Rainbow Dash</strong><br>The stars are nearby! Look around the trees and clouds.`;
+ const html2=ar
+ ?`<img src="${b}" alt=""><strong>باتركَب</strong><br>فتشي قرب الزهور والتلال.`
+ :`<img src="${b}" alt=""><strong>Buttercup</strong><br>Look near the flowers and the hills.`;
+ openModal(`<h2>${ar?"مساعدة من صديقاتك":"A little help"}</h2><div class="modal-actions"><button id="rainbow-help">Rainbow Dash</button><button id="buttercup-help">Buttercup</button></div>`);
+ $("rainbow-help").onclick=()=>{closeModal();showCharacterHint(html);};
+ $("buttercup-help").onclick=()=>{closeModal();showCharacterHint(html2);};
+}
+function showCharacterHint(html){$("character-hint").innerHTML=html;$("character-hint").classList.remove("hidden");}
 function renderWorld(h){
- const spots=[[14,18],[72,13],[34,42],[82,55],[52,74]];
- h.innerHTML=`${tag()}<h1>${t("find")}</h1><div class="star-counter">✦ ${stars.size} / 5 ${t("stars")}</div><div class="world-sun"></div><div class="cloud"></div><div class="world-hills"></div><div class="gate ${stars.size===5?"open":""}"></div><div class="star-field">${spots.map((p,i)=>`<button class="star-spot ${stars.has(i)?"found":""}" data-star="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="hidden star ${i+1}">${stars.has(i)?"★":""}</button>`).join("")}</div>${stars.size===5?`<div class="scene-tag">${t("gate")}</div>`:""}`;
- h.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{let i=+b.dataset.star;if(!stars.has(i)){stars.add(i);showToast(stars.size===5?t("allStars"):t("stars")+" "+stars.size+"/5");renderWorld(h);$("bag-count").textContent=tools.size;if(stars.size===5)$("next").disabled=false;save()}});
+ h.innerHTML=`<div class="world-sun"></div><div class="world-cloud"></div><div class="world-hill"></div><div class="world-hill hill-two"></div><div class="gate ${stars.size===5?"open":""}"></div>${tag()}<h1 class="scene-heading">${t("worldTitle")}</h1><p class="scene-subtitle">${t("worldInstruction")}</p><div class="star-counter">${stars.size} / 5 ${t("stars")}</div><div class="star-field">${starPositions.map((p,i)=>`<button class="hidden-star ${stars.has(i)?"found":""}" data-star="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="Find hidden star ${i+1}">${stars.has(i)?"✦":""}</button>`).join("")}</div>${stars.size===5?`<div class="scene-label">${t("gate")}</div>`:""}`;
+ h.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.star);if(!stars.has(i)){stars.add(i);completeStageIf(stars.size===5);renderWorld(h);updateHUD();toast(stars.size===5?t("allStars"):t("found"));save();}});
 }
+function completeStageIf(condition){if(condition){completed.add(stage);}}
 function renderGarden(h){
- let ids=["map","potion","key"],names=[t("map"),t("potion"),t("key")],colors=["pink","blue","lilac"];
- h.innerHTML=`${tag()}<h1>${TXT[lang].stages[3]}</h1><p>${t("gifts")}</p><div class="garden-backdrop"><div class="tree one"></div><div class="tree two"></div><div class="flower-bed">✿　✦　❀　✿　❀　✦　✿</div></div><div class="gift-table">${ids.map((id,i)=>`<button class="gift ${colors[i]} ${gifts.has(id)?"opened":""}" data-gift="${id}" aria-label="${names[i]}"><span class="lid"></span><span class="ribbon">🎀</span></button>`).join("")}</div><div class="tool-row">${[...tools].map(x=>`<span class="tool-chip">✦ ${t(x)}</span>`).join("")}</div>`;
- h.querySelectorAll("[data-gift]").forEach(b=>b.onclick=()=>{let id=b.dataset.gift;if(!gifts.has(id)){gifts.add(id);tools.add(id);showToast(t(id));renderGarden(h);$("bag-count").textContent=tools.size;save();if(tools.size===3)$("next").disabled=false}});
+ const giftDefs=[["map","pink"],["potion","blue"],["key","lilac"]];
+ h.innerHTML=`<div class="garden-sun"></div><div class="garden-tree left"></div><div class="garden-tree right"></div><div class="garden-flower"></div>${tag()}<h1 class="scene-heading">${t("gardenTitle")}</h1><p class="scene-subtitle">${t("choose")} ${t("openAll")}</p><div class="gift-table">${giftDefs.map(([id,color])=>`<button class="gift-box ${color} ${gifts.has(id)?"opened":""}" data-gift="${id}" aria-label="${t(id)}"><span class="gift-lid"></span><span class="gift-bow"></span></button>`).join("")}</div><div>${[...tools].map(id=>`<span class="tool-chip">${t(id)}</span>`).join("")}</div>`;
+ h.querySelectorAll("[data-gift]").forEach(b=>b.onclick=()=>{const id=b.dataset.gift;if(!gifts.has(id)){gifts.add(id);tools.add(id);b.classList.add("opened");b.disabled=true;toast(t(id));if(gifts.size===3){completeStage();toast(t("allTools"));}updateHUD();save();}});
 }
-function svgMap(){return `<svg class="map-svg" viewBox="0 0 700 260" role="img" aria-label="A hand-drawn branching map"><path class="map-path" d="M60 220 C120 180 130 130 210 125 S300 160 350 115 S450 80 510 100 S600 120 640 35"/><path class="map-path" d="M210 125 C260 65 315 45 370 45 S470 50 510 100"/><path class="map-path" d="M350 115 C390 170 445 205 510 210 S585 160 640 35"/><path class="map-path good" d="M60 220 C120 180 130 130 210 125 S300 160 350 115 S450 80 510 100 S600 120 640 35"/><circle cx="60" cy="220" r="20" fill="#e9a8c2" class="map-node"/><circle cx="370" cy="45" r="22" fill="#d6b8ed" class="map-node" data-route="wrong"/><circle cx="510" cy="100" r="22" fill="#f5d28b" class="map-node" data-route="right"/><circle cx="510" cy="210" r="22" fill="#d6b8ed" class="map-node" data-route="wrong"/><circle cx="640" cy="35" r="26" fill="#9acb9b" class="map-node"/><text x="640" y="44" text-anchor="middle" font-size="25">⚑</text><text x="55" y="184" font-size="18" fill="#6c5387">START</text><text x="610" y="10" font-size="16" fill="#6c5387">BRIDGE</text></svg>`}
-function flowerSVG(n){let petal=n===1?"#d8a8ed":n===0?"#f4a9bf":"#f5d58d";return `<svg viewBox="0 0 100 110"><path d="M50 55 Q45 80 52 105" stroke="#6baf80" stroke-width="6" fill="none"/><path d="M50 84q-22-18-30 0 18 10 30 0" fill="#8dc995"/>${[0,1,2,3,4,5].map(i=>`<ellipse cx="50" cy="30" rx="13" ry="23" fill="${petal}" stroke="#fff" stroke-width="2" transform="rotate(${i*60} 50 50)"/>`).join("")}<circle cx="50" cy="50" r="13" fill="#ffe49a" stroke="#fff" stroke-width="3"/></svg>`}
-function lockSVG(n){return `<svg viewBox="0 0 80 100"><path d="M20 42V28a20 20 0 0 1 40 0v14" fill="none" stroke="#8b6ba5" stroke-width="8" stroke-linecap="round"/><rect x="10" y="40" width="60" height="52" rx="10" fill="${n===1?"#e8c1d8":"#c7b4df"}" stroke="#fff" stroke-width="4"/><circle cx="40" cy="61" r="7" fill="#fff"/><path d="M40 65v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${n===1?'<path d="M40 20q-8 10 0 18 8-8 0-18" fill="#ffe8a6"/>':""}</svg>`}
+function mapSVG(){return `<svg class="map-art" viewBox="0 0 720 260" role="img" aria-label="Illustrated branching garden map"><path class="map-path" d="M45 220 C120 188 130 132 220 130 S315 160 370 115 S475 74 540 102 S635 110 675 35"/><path class="map-path-inner" d="M45 220 C120 188 130 132 220 130 S315 160 370 115 S475 74 540 102 S635 110 675 35"/><path class="map-path" d="M220 130 C265 70 320 42 390 45 S485 49 540 102"/><path class="map-path" d="M370 115 C405 170 470 207 540 210 S620 150 675 35"/><circle cx="45" cy="220" r="20" fill="#e8a9c4" class="map-point"/><circle cx="390" cy="45" r="23" fill="#c9b1e3" class="map-point" data-path="wrong"/><circle cx="540" cy="102" r="23" fill="#f0d18b" class="map-point" data-path="right"/><circle cx="540" cy="210" r="23" fill="#c9b1e3" class="map-point" data-path="wrong"/><circle cx="675" cy="35" r="25" fill="#a4c99b" class="map-point"/><path d="M675 17v35m-14-29h29" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`;}
+function flowerSVG(color){return `<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 55Q46 82 53 115" fill="none" stroke="#7db58a" stroke-width="6"/><path d="M50 88q-24-19-31 0 17 12 31 0" fill="#8dc99a"/>${[0,1,2,3,4,5].map(i=>`<ellipse cx="50" cy="32" rx="13" ry="23" transform="rotate(${i*60} 50 50)" fill="${color}" stroke="#fff" stroke-width="2"/>`).join("")}<circle cx="50" cy="50" r="13" fill="#f4d98e" stroke="#fff" stroke-width="3"/></svg>`;}
+function lockSVG(correct){return `<svg viewBox="0 0 90 110" aria-hidden="true"><path d="M23 46V29a22 22 0 0 1 44 0v17" fill="none" stroke="#876b9f" stroke-width="8" stroke-linecap="round"/><rect x="12" y="43" width="66" height="58" rx="10" fill="#c9b6df" stroke="#fff" stroke-width="4"/><circle cx="45" cy="65" r="7" fill="#fff"/><path d="M45 70v15" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${correct?'<path d="M45 14q-13 15 0 25 13-10 0-25" fill="#f4d48d" stroke="#fff" stroke-width="2"/>':""}</svg>`;}
 function renderChallenges(h){
- let body="";
- if(challenge===0)body=`<div class="challenge-caption">THE MAGIC MAP</div><p>${t("challengeMap")}</p>${svgMap()}<div class="challenge-caption">${lang==="ar"?"اضغطي على نقطة الطريق التي تتبع النجوم":"Tap the map point along the star path"}</div>`;
- if(challenge===1)body=`<div class="challenge-caption">THE LUCKY POTION</div><p>${t("challengeFlower")}</p><div class="flower-options">${[0,1,2].map(i=>`<button class="flower-choice" data-flower="${i}">${flowerSVG(i)}</button>`).join("")}</div>`;
- if(challenge===2)body=`<div class="challenge-caption">THE SECRET KEY</div><p>${t("challengeLock")}</p><div class="lock-options">${[0,1,2].map(i=>`<button class="lock-choice" data-lock="${i}">${lockSVG(i)}</button>`).join("")}</div>`;
- if(challenge===3)body=`<h2>${t("gate")}</h2><div class="entrance-art">✦　♡　✦</div><p>${t("complete")}</p>`;
- h.innerHTML=`${tag()}<h1>${TXT[lang].stages[4]}</h1><div class="challenge-board">${body}</div>`;
- if(challenge===0)h.querySelectorAll("[data-route]").forEach(node=>node.onclick=()=>{if(node.dataset.route==="right"){challenge=1;render();save()}else showToast(t("wrong"))});
- if(challenge===1)h.querySelectorAll("[data-flower]").forEach(b=>b.onclick=()=>{if(+b.dataset.flower===1){challenge=2;render();save()}else showToast(t("wrong"))});
- if(challenge===2)h.querySelectorAll("[data-lock]").forEach(b=>b.onclick=()=>{if(+b.dataset.lock===1){challenge=3;render();save();$("next").disabled=false}else showToast(t("wrong"))});
+ let inner="";
+ if(challenge===0)inner=`<div class="challenge-step">01 / ${t("map")}</div><h2>${t("mapTask")}</h2>${mapSVG()}`;
+ if(challenge===1)inner=`<div class="challenge-step">02 / ${t("potion")}</div><h2>${t("flowerTask")}</h2><div class="option-row">${["#efb4cb","#d4b5e8","#f2d58e"].map((c,i)=>`<button class="flower-option" data-flower="${i}">${flowerSVG(c)}</button>`).join("")}</div>`;
+ if(challenge===2)inner=`<div class="challenge-step">03 / ${t("key")}</div><h2>${t("lockTask")}</h2><div class="option-row">${[0,1,2].map(i=>`<button class="lock-option" data-lock="${i}">${lockSVG(i===1)}</button>`).join("")}</div>`;
+ if(challenge===3)inner=`<h2>${t("gate")}</h2><p>${lang==="ar"?"اجتزتِ التحديات الثلاثة!":"You completed all three challenges!"}</p><div class="gate open" style="position:relative;left:auto;bottom:auto;transform:none;margin:20px auto 0"></div>`;
+ h.innerHTML=`${tag()}<h1 class="scene-heading">${t("challengeTitle")}</h1><div class="challenge-card">${inner}</div>`;
+ h.querySelectorAll("[data-path]").forEach(b=>b.onclick=()=>{if(b.dataset.path==="right"){challenge=1;renderChallenges(h);updateHUD();save();}else toast(t("wrong"));});
+ h.querySelectorAll("[data-flower]").forEach(b=>b.onclick=()=>{if(Number(b.dataset.flower)===1){challenge=2;renderChallenges(h);save();}else toast(t("wrong"));});
+ h.querySelectorAll("[data-lock]").forEach(b=>b.onclick=()=>{if(Number(b.dataset.lock)===1){challenge=3;completeStage();renderChallenges(h);updateHUD();save();}else toast(t("wrong"));});
 }
-function renderPause(h){h.innerHTML=`${tag()}<h1>${TXT[lang].stages[5]}</h1><p>${t("pause")}</p><div class="pause-art"><div class="moon"></div><span class="butterfly b1">✧</span><span class="butterfly b2">✿</span><span class="butterfly b3">✦</span></div>${button("continue",t("continue"))}`;$("continue").onclick=()=>{done.add(5);go(6)}}
-function renderFinal(h){h.innerHTML=`${tag()}<div class="final-wrap"><h1>${t("letter")}</h1>${letterOpen?`<div class="letter-card"><div class="letter-title">MADE WITH LOVE</div><p>ريتـال، أتمنى لكِ أيامًا مليئة بالفرح واللحظات الحلوة. تستاهلين كل الأشياء الجميلة، وإن شاء الله تكون سنتك الجديدة مليانة ضحكات وذكريات ما تنسينها.</p><p>كل عام وأنتِ بخير ♡</p></div><div class="photo-placeholder">Your photo will be placed here</div>`:`<button class="envelope-button" id="open-envelope" aria-label="Open letter"><span class="envelope-shape"></span><span class="envelope-flap"></span><span class="envelope-seal">♡</span></button><p>${t("openLetter")}</p>`}${letterOpen?button("play-again",t("playAgain")):""}</div>`;if($("open-envelope"))$("open-envelope").onclick=()=>{letterOpen=true;render();save()};if($("play-again"))$("play-again").onclick=()=>restart(true)}
-function go(n){stage=Math.max(0,Math.min(6,n));render()}
-function showHint(){
- const panel=$("hint-panel");let person="",msg="";
- if(stage===0)msg=lang==="ar"?"ابدئي بفتح مفاجأتك الصغيرة!":"Open your little surprise to begin!";
- if(stage===1)msg=t("hintCake");
- if(stage===2){let missing=[0,1,2,3,4].find(i=>!stars.has(i));let pos=["the clouds","the sunny hill","the flower patch","the garden path","the gate"].map((x,i)=>lang==="ar"?["السحب","التلة المشمسة","رقعة الزهور","طريق الحديقة","البوابة"][i]:x);person=stars.size%2===0?"Rainbow Dash":"Buttercup";msg=(lang==="ar"?"أنا هنا لمساعدتك! النجمة التالية قرب ":"I'm here to help! Your next star is near ")+pos[missing??0]+".";const src=person==="Rainbow Dash"?"rainbow-dash.png":"buttercup.png";panel.innerHTML=`<button class="hint-close" aria-label="close">×</button><div class="hint-person"><img src="${src}" alt="${person}"><strong>${person}</strong></div><p>${msg}</p>`;panel.classList.remove("hidden");panel.querySelector(".hint-close").onclick=()=>panel.classList.add("hidden");return}
- if(stage===3)msg=t("hintGift");
- if(stage===4)msg=t(challenge===0?"hintMap":challenge===1?"hintPotion":"hintKey");
- if(stage===5)msg=t("hintPause");
- if(stage===6)msg=t("hintFinal");
- panel.innerHTML=`<button class="hint-close" aria-label="close">×</button><p>${msg}</p>`;panel.classList.remove("hidden");panel.querySelector(".hint-close").onclick=()=>panel.classList.add("hidden");
+function renderPause(h){
+ h.innerHTML=`<div class="pause-moon"></div><i class="pause-butterfly one"></i><i class="pause-butterfly two"></i><i class="pause-butterfly three"></i>${tag()}<div class="pause-copy"><h1 class="scene-heading">${t("pauseTitle")}</h1><p class="scene-subtitle">${t("pauseText")}</p>${button("pause-continue",t("continue"))}</div>`;
+ $("pause-continue").onclick=()=>{completeStage();go(6);};
 }
-function showBag(){let names=[...tools].map(x=>`<span class="tool-chip">${t(x)}</span>`).join("");$("modal-body").innerHTML=`<h2>${t("bag")}</h2><div class="bag-items">${names||t("empty")}</div>`;$("modal").classList.remove("hidden")}
-function restart(force=false){if(!force){$("modal-body").innerHTML=`<h2>${t("confirmRestart")}</h2><button class="primary" id="yes-restart">${t("yes")}</button><button class="primary" id="no-restart">${t("cancel")}</button>`;$("modal").classList.remove("hidden");$("yes-restart").onclick=()=>restart(true);$("no-restart").onclick=()=>$("modal").classList.add("hidden");return}localStorage.removeItem("retalAdventureV2");lang=lang;stage=0;stars.clear();tools.clear();candles.clear();gifts.clear();challenge=0;done.clear();letterOpen=false;coverStep=0;$("modal").classList.add("hidden");render()}
-document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLanguage(b.dataset.lang));
-$("lang-toggle").onclick=()=>{lang=lang==="en"?"ar":"en";document.body.dir=lang==="ar"?"rtl":"ltr";render()};
-$("back").onclick=()=>{if(stage>0)go(stage-1)};
-$("next").onclick=()=>{if(stage===6){restart();return}if(!canNext()){showToast(stage===2?t("needStars"):stage===3?t("needTools"):t("wrong"));return}done.add(stage);go(stage+1)};
-$("help").onclick=showHint;$("bag").onclick=showBag;$("restart").onclick=()=>restart();$("modal-close").onclick=()=>$("modal").classList.add("hidden");
-load();document.body.dir=lang==="ar"?"rtl":"ltr";
-if(localStorage.getItem("retalAdventureV2")){setLanguage(lang)}
+function renderFinal(h){
+ h.innerHTML=`<div class="final-stars"></div>${tag()}<h1 class="scene-heading">${t("finalTitle")}</h1><div class="envelope-wrap"><div class="envelope ${letterOpen?"opened":""}" id="envelope"><div class="envelope-flap"></div><div class="envelope-seal"></div></div><div class="envelope-bow"></div></div>${letterOpen?`<div class="letter-card"><h3>${t("letterTitle")}</h3><p id="letter-copy">${lang==="ar"?"هذي الرسالة الصغيرة ومفاجأتج الأخيرة.":"Your personal birthday letter will appear here."}</p></div><figure class="photo-frame"><img src="retal-photo.jpg" alt="A special photo for Retal" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><figcaption style="display:none;padding:42px 12px;color:#9b83a8">${lang==="ar"?"ضعي صورتج هنا باسم retal-photo.jpg":"Add your photo here as retal-photo.jpg"}</figcaption></figure><p class="photo-caption">${lang==="ar"?"لحظة حلوة تستاهل تنحفظ":"A little moment worth keeping"}</p>`:""}${letterOpen?button("play-again",t("playAgain")):""}`;
+ if(!letterOpen){$("envelope").onclick=()=>{letterOpen=true;completeStage();renderFinal(h);updateHUD();save();};}
+ else $("play-again").onclick=()=>{openModal(`<h2>${t("restart")}</h2><p>${t("restartText")}</p><div class="modal-actions"><button id="restart-confirm">${t("yes")}</button><button id="restart-cancel">${t("cancel")}</button></div>`);$("restart-confirm").onclick=()=>{localStorage.removeItem(saveKey);location.reload();};$("restart-cancel").onclick=closeModal;};
+}
+function showHelp(){
+ const keys=["","hintCake","hintWorld","hintGarden",challenge===0?"mapHint":challenge===1?"flowerHint":"lockHint","hintPause","hintFinal"];
+ if(stage===2){characterHint();return;}
+ let message=stage===4?(challenge===0?t("mapHint"):challenge===1?t("flowerHint"):t("lockHint")):t(keys[stage]);
+ $("character-hint").textContent=message;$("character-hint").classList.remove("hidden");
+}
+function showInventory(){
+ const items=[...tools].map(x=>`<span class="tool-chip">${t(x)}</span>`).join("");
+ openModal(`<h2>${t("bagTitle")}</h2>${items?`<div class="modal-items">${items}</div>`:`<p>${t("bagEmpty")}</p>`}`);
+}
+function restartPrompt(){
+ openModal(`<h2>${t("restart")}</h2><p>${t("restartText")}</p><div class="modal-actions"><button id="restart-confirm">${t("yes")}</button><button id="restart-cancel">${t("cancel")}</button></div>`);
+ $("restart-confirm").onclick=()=>{localStorage.removeItem(saveKey);location.reload();};$("restart-cancel").onclick=closeModal;
+}
+$("language-screen").querySelectorAll("[data-language]").forEach(b=>b.onclick=()=>setLanguage(b.dataset.language));
+$("language-toggle").onclick=()=>{lang=lang==="ar"?"en":"ar";document.documentElement.lang=lang;document.body.dir=lang==="ar"?"rtl":"ltr";render();};
+$("back").onclick=()=>{if(stage>0)go(stage-1);};
+$("next").onclick=()=>{if(stage===6){restartPrompt();return;}if(!canNext())return;completeStage();go(stage+1);};
+$("help").onclick=showHelp;
+$("inventory").onclick=showInventory;
+$("restart").onclick=restartPrompt;
+$("modal-close").onclick=closeModal;
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal();});
+restore();
+if(localStorage.getItem(saveKey)){document.documentElement.lang=lang;document.body.dir=lang==="ar"?"rtl":"ltr";$("language-screen").classList.add("hidden");$("game").classList.remove("hidden");render();}
