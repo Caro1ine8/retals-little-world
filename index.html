@@ -1,36 +1,60 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#95d2ec"><title>Retal's Little Birthday World</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retal's Little Birthday World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="language-screen" class="language-screen">
-  <div class="language-card lace">
-    <div class="kicker">A LITTLE WORLD MADE FOR YOU</div><div class="bow" aria-hidden="true"><i></i><b></b><i></i></div>
-    <h1>Choose your language</h1><p>اختاري اللغة التي تفضلينها</p>
-    <div class="language-actions"><button class="pill primary" data-language="en">English</button><button class="pill" data-language="ar">العربية</button></div>
-    <div class="pearls"></div>
-  </div>
-</div>
-<main id="game" class="game hidden">
-  <header class="hud lace">
-    <div class="hud-row"><span id="stage-number">01 / 07</span><strong id="stage-name">THE ENTRANCE</strong><button id="language-toggle" class="tiny">العربية</button></div>
-    <div class="progress"><div id="progress-fill"></div></div>
-  </header>
-  <section id="scene" class="scene">
-    <div id="backdrop" class="backdrop"></div><div id="art" class="art"></div>
-    <div id="scene-ui" class="scene-ui"></div><div id="sparkles" class="sparkles"></div>
+<div class="ambient"></div>
+<main class="app">
+  <section id="language" class="language-screen">
+    <div class="cover-card">
+      <div class="cover-stars">✦　⋆　✧　♡　✦</div>
+      <p class="eyebrow">A LITTLE WORLD MADE FOR RETAL</p>
+      <h1>Retal's Birthday<br><span>Adventure</span></h1>
+      <p class="cover-sub">اختاري اللغة للبدء</p>
+      <div class="lang-actions">
+        <button data-lang="ar">العربية</button><button data-lang="en">ENGLISH</button>
+      </div>
+      <div class="cover-bottom">made with love · just for you</div>
+    </div>
   </section>
-  <div id="toast" class="toast hidden" role="status"></div>
-  <footer class="footer">
-    <button id="help-button" class="control">HELP</button>
-    <button id="bag-button" class="control bag"><span class="bag-icon"></span><span id="bag-label">BAG</span><b id="bag-count">0</b></button>
-    <span class="spacer"></span><button id="back-button" class="control">BACK</button>
-    <button id="replay-button" class="control">REPLAY</button><button id="next-button" class="control next">NEXT</button>
-  </footer>
-  <button id="restart-button" class="restart">RESTART GAME</button>
+
+  <section id="game" class="hidden">
+    <header class="hud">
+      <div class="hudline">
+        <div class="level"><span id="level-no">01</span><div><small id="level-kicker">LEVEL 01</small><strong id="level-name">THE ENTRANCE</strong></div></div>
+        <button id="lang-toggle" class="tiny">عربي</button>
+      </div>
+      <div class="progress"><div id="progress-fill"></div></div>
+      <div class="progress-caption"><span id="progress-label">YOUR ADVENTURE</span><span id="progress-count">0 / 7</span></div>
+    </header>
+
+    <section id="scene" class="scene">
+      <div id="scene-content"></div>
+      <aside id="hint-panel" class="hint-panel hidden" aria-live="polite"></aside>
+    </section>
+
+    <footer class="controls">
+      <button id="back" class="control-pill"><span class="arrow">←</span><span data-i18n="back">BACK</span></button>
+      <div class="control-center">
+        <button id="bag" class="bag-button" aria-label="Inventory">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 23h30l5 31H12z" fill="#f4c8d4" stroke="#855b9e" stroke-width="2.5"/><path d="M23 24c0-12 18-12 18 0" fill="none" stroke="#855b9e" stroke-width="3.5" stroke-linecap="round"/><path d="M18 31h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M28 40c2-4 7-4 9 0-1 4-4 6-5 7-2-2-5-4-4-7z" fill="#fff" opacity=".95"/></svg>
+          <span id="bag-count">0</span>
+        </button>
+        <button id="help" class="help-button" aria-label="Help">?</button>
+      </div>
+      <button id="next" class="control-pill next"><span data-i18n="next">NEXT</span><span class="arrow">→</span></button>
+    </footer>
+    <div class="utility"><button id="restart">↺ <span data-i18n="restart">RESTART</span></button></div>
+  </section>
 </main>
-<div id="modal-root"></div><script src="site.js"></script>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><button id="modal-close" class="modal-x">×</button><div id="modal-body"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="site.js"></script>
 </body></html>
