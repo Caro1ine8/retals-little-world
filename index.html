@@ -1,1 +1,85 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#95d2ec"><title>Retal's Little Birthday World</title><link rel="stylesheet" href="style.css"></head><body><main id="app"><section id="language" class="language"><div class="language-card"><div class="ornament">✧　♡　✧</div><p class="eyebrow">A LITTLE WORLD MADE FOR YOU</p><h1>Choose your language</h1><p class="ar" dir="rtl">اختاري لغتك</p><button data-lang="en">ENGLISH</button><button data-lang="ar">العربية</button></div></section><section id="game" class="game hidden"><header class="hud"><div><small id="count">01 / 07</small><strong id="stage-name">THE ENTRANCE</strong></div><div class="track"><i id="progress"></i></div><div><button id="lang-toggle" class="round">AR</button><button id="restart" class="round">↻</button></div></header><main id="scene" class="scene"></main><footer><div class="inventory"><button id="bag">YOUR BAG</button><span id="tools"></span></div><nav><button id="back">BACK</button><button id="help">HELP</button><button id="next">NEXT</button></nav></footer></section><div id="modal" class="modal hidden"><div id="modal-inner" class="modal-inner"></div></div><div id="toast" class="toast"></div></main><script src="site.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#95D2EC">
+  <title>Retal's Little World</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+
+    <!-- LANGUAGE SCREEN -->
+    <section id="language-screen" class="screen active">
+      <div class="language-card">
+        <div class="decorative-stars">✧　✦　✧</div>
+        <h1>RETAL'S LITTLE WORLD</h1>
+        <p>Choose your language</p>
+        <div class="language-buttons">
+          <button onclick="chooseLanguage('en')">ENGLISH</button>
+          <button onclick="chooseLanguage('ar')">العربية</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COVER -->
+    <section id="cover-screen" class="screen">
+      <div class="cover-frame">
+        <div class="cover-decoration">✧　♡　✧</div>
+        <p data-en="WELCOME, BIRTHDAY GIRL"
+           data-ar="أهلًا بكِ يا صاحبة عيد الميلاد"></p>
+        <h1 data-en="YOUR OWN LITTLE BIRTHDAY ADVENTURE"
+            data-ar="مغامرتك الصغيرة الخاصة بعيد ميلادك"></h1>
+        <button class="main-button" onclick="startGame()"
+          data-en="OPEN YOUR BIRTHDAY SURPRISE"
+          data-ar="افتحي مفاجأة عيد ميلادك"></button>
+        <h3 data-en="ARE YOU READY, RETAL?"
+            data-ar="هل أنتِ مستعدة يا ريتال؟"></h3>
+        <button class="secondary-button" onclick="startGame()"
+          data-en="LET'S PLAY!"
+          data-ar="لنبدأ!"></button>
+      </div>
+    </section>
+
+    <!-- GAME HUD -->
+    <header id="hud" class="hidden">
+      <div>
+        <span id="stage-number"></span>
+        <strong id="stage-name"></strong>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- GAME AREA -->
+    <main id="game-screen" class="hidden">
+      <div id="scene"></div>
+      <div id="toast" role="status"></div>
+    </main>
+
+    <!-- INVENTORY AND NAVIGATION -->
+    <footer id="game-footer" class="hidden">
+      <button onclick="showInventory()" id="bag-button">BAG</button>
+      <div id="inventory-items"></div>
+      <button onclick="showHint()" id="hint-button">HELP</button>
+      <button onclick="goBack()" id="back-button">BACK</button>
+      <button onclick="goNext()" id="next-button">NEXT</button>
+      <button onclick="toggleLanguage()" id="language-button">AR / EN</button>
+    </footer>
+
+    <!-- POPUP -->
+    <div id="popup" class="popup hidden">
+      <div class="popup-content">
+        <button class="close-button" onclick="closePopup()">×</button>
+        <div id="popup-content"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>
