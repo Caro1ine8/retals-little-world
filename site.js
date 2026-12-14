@@ -1,1 +1,335 @@
-(()=>{'use strict';const $=s=>document.querySelector(s);const names={en:['THE ENTRANCE','THE BIRTHDAY ROOM','YOUR OWN LITTLE WORLD','THE SECRET GARDEN','THE THREE CHALLENGES','THE LITTLE PAUSE','THE FINAL SURPRISE'],ar:['البداية','غرفة عيد الميلاد','عالمك الخاص','الحديقة السرية','التحديات الثلاثة','استراحة صغيرة','المفاجأة الأخيرة']};const T={en:{bag:'YOUR BAG',back:'BACK',help:'HELP',next:'NEXT',welcome:'WELCOME, BIRTHDAY GIRL',intro:'your own little birthday adventure',open:'OPEN YOUR BIRTHDAY SURPRISE',ready:'ARE YOU READY, RETAL?',start:"LET'S PLAY!",tap:'Tap the cake!',stars:'Find the hidden stars!',garden:'THE SECRET GARDEN',choose:'Choose your surprise!',openall:'Open all three gifts!',map:'THE MAGIC MAP',potion:'THE LUCKY POTION',key:'THE SECRET KEY',challenges:'THE THREE CHALLENGES',path:'Choose the right path',flower:'Choose the right flower',lock:'Choose the right lock',wrong:'Wrong choice. Try again.',pause:'THE LITTLE PAUSE',pauseText:'Take a little moment for yourself.',continue:'CONTINUE',final:'THE FINAL SURPRISE',letter:'A LITTLE LETTER FOR YOU',openletter:'OPEN THE LETTER',again:'PLAY AGAIN',completed:'LEVEL COMPLETED!',hint:['Tap each candle on the cake.','Find all five hidden stars. Ask the characters if you need help.','Open the three gift boxes to collect your tools.','Complete the map, flower and lock challenges.','Take a quiet moment, then continue.','Open the envelope to read your letter.'],restart:'Start again from the beginning?',yes:'YES, RESTART',no:'NOT NOW',close:'CLOSE',all:'All done!'},ar:{bag:'حقيبتك',back:'رجوع',help:'مساعدة',next:'التالي',welcome:'أهلًا بكِ يا صاحبة عيد الميلاد',intro:'مغامرتك الصغيرة الخاصة بعيد ميلادك',open:'افتحي مفاجأة عيد ميلادك',ready:'هل أنتِ مستعدة يا ريتال؟',start:'لنبدأ!',tap:'اضغطي على الكعكة!',stars:'اكتشفي النجوم المخفية!',garden:'الحديقة السرية',choose:'اختاري مفاجأتك!',openall:'افتحي الهدايا الثلاث!',map:'الخريطة السحرية',potion:'الجرعة المحظوظة',key:'المفتاح السري',challenges:'التحديات الثلاثة',path:'اختاري الطريق الصحيح',flower:'اختاري الزهرة الصحيحة',lock:'اختاري القفل الصحيح',wrong:'ليس هذا الاختيار الصحيح، حاولي مرة أخرى.',pause:'استراحة صغيرة',pauseText:'خذي لحظة صغيرة لنفسك.',continue:'متابعة',final:'المفاجأة الأخيرة',letter:'رسالة صغيرة لكِ',openletter:'افتحي الرسالة',again:'العبي مرة أخرى',completed:'اكتملت المرحلة!',hint:['اضغطي على كل شمعة في الكعكة.','اكتشفي النجوم الخمس المخفية واستعيني بالشخصيتين عند الحاجة.','افتحي علب الهدايا الثلاث لجمع أدواتك.','أكملي تحديات الخريطة والزهرة والقفل.','خذي لحظة هادئة ثم تابعي.','افتحي الظرف لقراءة رسالتك.'],restart:'هل تريدين البدء من جديد؟',yes:'نعم، ابدئي من جديد',no:'ليس الآن',close:'إغلاق',all:'أحسنتِ!'}};let lang=localStorage.getItem('retal-lang')||null,stage=+(localStorage.getItem('retal-stage')||1),candles=load('candles'),stars=load('stars'),gifts=load('gifts'),challenges=load('challenges'),tools=load('tools'),opened=false;function load(k){try{return JSON.parse(localStorage.getItem('retal-'+k)||'[]')}catch{return[]}}function save(){[['stage',stage],['candles',candles],['stars',stars],['gifts',gifts],['challenges',challenges],['tools',tools]].forEach(([k,v])=>localStorage.setItem('retal-'+k,JSON.stringify(v)))}function tr(k){return T[lang||'en'][k]||k}function toast(s){let e=$('#toast');e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2000)}function modal(s){$('#modal-inner').innerHTML=s;$('#modal').classList.remove('hidden')}function close(){ $('#modal').classList.add('hidden')}function finish(){modal(`<h2>${tr('completed')}</h2><p>${tr('all')}</p><button class="primary" id="modal-go">${tr('continue')}</button>`);$('#modal-go').onclick=()=>{close();stage=Math.min(7,stage+1);save();render()}}function head(k,sub='',level=''){return `${level?`<div class="kicker">${level}</div>`:''}<h2>${k}</h2>${sub?`<p class="subtitle">${sub}</p>`:''}`}function render(){if(!lang){$('#language').classList.remove('hidden');$('#game').classList.add('hidden');return}$('#language').classList.add('hidden');$('#game').classList.remove('hidden');document.documentElement.lang=lang;$('#scene').dir=lang==='ar'?'rtl':'ltr';$('#count').textContent=String(stage).padStart(2,'0')+' / 07';$('#stage-name').textContent=names[lang][stage-1];$('#progress').style.width=(stage/7*100)+'%';$('#lang-toggle').textContent=lang==='ar'?'EN':'AR';$('#back').textContent=tr('back');$('#help').textContent=tr('help');$('#next').textContent=stage===7?tr('again'):tr('next');$('#bag').textContent=tr('bag');$('#back').disabled=stage===1;$('#back').style.opacity=stage===1?.4:1;$('#tools').innerHTML=tools.map((_,i)=>`<span class="tool">${['M','P','K'][i]||'✧'}</span>`).join('');let s=$('#scene');if(stage===1)s.innerHTML=`<div class="cover-moon"></div>${head(tr('welcome'),tr('intro'))}<button class="primary" id="start">${tr('open')}</button><p class="subtitle" style="margin-top:18px">${tr('ready')}</p><button id="lets">${tr('start')}</button>`;if(stage===2)s.innerHTML=`${head(names[lang][1],tr('tap'),'LEVEL 01')}<div class="cake"><div class="plate"></div><div class="tier"></div><div class="tier top"></div><div class="icing"></div><div class="candles">${Array.from({length:6},(_,i)=>`<button class="candle ${candles.includes(i)?'out':''}" data-candle="${i}"><i class="flame"></i></button>`).join('')}</div></div>`;if(stage===3){let pos=[[13,24],[32,67],[51,20],[72,51],[87,22]];s.innerHTML=`${head(tr('stars'),`${stars.length}/5`,'LEVEL 02')}<div class="garden">${pos.map((p,i)=>`<button class="star ${stars.includes(i)?'found':''}" style="left:${p[0]}%;top:${p[1]}%" data-star="${i}"></button>`).join('')}</div><p class="subtitle">${lang==='ar'?'يمكنكِ طلب المساعدة إذا احتجتِ إليها.':'Ask for a little help whenever you need it.'}</p>`}if(stage===4){let n=[tr('map'),tr('potion'),tr('key')],c=['pink','blue','lilac'];s.innerHTML=`${head(tr('garden'),tr('openall'),'LEVEL 03')}<div class="gifts">${n.map((x,i)=>`<div class="gift-wrap"><button class="gift ${c[i]}" data-gift="${i}" ${gifts.includes(i)?'disabled':''}></button><span class="gift-name">${gifts.includes(i)?'✓':x}</span></div>`).join('')}</div><p class="subtitle">${gifts.length}/3</p>`}if(stage===5){let d=[[tr('map'),tr('path'),['1','2','3']],[tr('potion'),tr('flower'),['✧','✧','✧']],[tr('key'),tr('lock'),['○','◇','□']]];s.innerHTML=`${head(tr('challenges'),'','LEVEL 04')}<div class="challenges">${d.map((x,i)=>`<article class="challenge"><h3>${x[0]}</h3><p>${challenges.includes(i)?'✓':x[1]}</p><div class="choices">${x[2].map((c,j)=>`<button class="choice" data-challenge="${i}" data-choice="${j}" ${challenges.includes(i)?'disabled':''}>${c}</button>`).join('')}</div></article>`).join('')}</div>`}if(stage===6)s.innerHTML=`${head(tr('pause'),tr('pauseText'),'LEVEL 05')}<div class="pause-art"></div><button class="primary" id="pause-go">${tr('continue')}</button>`;if(stage===7)s.innerHTML=`${head(tr('final'),tr('letter'))}${opened?`<article class="letter"><h3>For you, Retal</h3><p>Your personal birthday letter will go here.</p></article><div class="photo">Add your photo here<br><small>retal-photo.jpg</small></div><input placeholder="Add a little sentence here" aria-label="Personal sentence">`:`<div class="envelope" id="envelope" role="button" tabindex="0"></div><button class="primary" id="open-letter">${tr('openletter')}</button>`}<button id="again" style="margin-top:18px">${tr('again')}</button>`;bind()}function bind(){document.querySelectorAll('[data-candle]').forEach(b=>b.onclick=()=>{let i=+b.dataset.candle;if(!candles.includes(i)){candles.push(i);save();b.classList.add('out');if(candles.length===6)setTimeout(finish,400)}});document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{let i=+b.dataset.star;if(!stars.includes(i)){stars.push(i);save();b.classList.add('found');toast(lang==='ar'?'لقد وجدتِ نجمة!':'You found a star!');if(stars.length===5)setTimeout(finish,400)}});document.querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>modal(`<h2>${b.dataset.char==='rainbow'?'Rainbow Dash':'Buttercup'}</h2><p>${lang==='ar'?'ابحثي بين الأشجار والزهور؛ قد تكون النجمة قريبة منكِ.':'Look among the trees and flowers. A star may be closer than you think.'}</p><button id="close-modal">${tr('close')}</button>`));document.querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{let i=+b.dataset.gift;if(!gifts.includes(i)){gifts.push(i);tools.push([tr('map'),tr('potion'),tr('key')][i]);save();render();if(gifts.length===3)setTimeout(finish,400)}});document.querySelectorAll('[data-challenge]').forEach(b=>b.onclick=()=>{let i=+b.dataset.challenge,j=+b.dataset.choice;if(j===1){if(!challenges.includes(i))challenges.push(i);save();render();if(challenges.length===3)setTimeout(finish,400)}else{b.classList.add('wrong');toast(tr('wrong'));setTimeout(()=>b.classList.remove('wrong'),500)}});$('#start')?.addEventListener('click',()=>toast(tr('ready')));$('#lets')?.addEventListener('click',()=>{stage=2;save();render()});$('#pause-go')?.addEventListener('click',finish);let op=()=>{opened=true;render()};$('#open-letter')?.addEventListener('click',op);$('#envelope')?.addEventListener('click',op);$('#envelope')?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();op()}});$('#again')?.addEventListener('click',restartConfirm)}function restartConfirm(){modal(`<h2>${tr('restart')}</h2><button class="primary" id="yes">${tr('yes')}</button><button id="no">${tr('no')}</button>`);$('#no').onclick=close;$('#yes').onclick=()=>{['stage','candles','stars','gifts','challenges','tools'].forEach(k=>localStorage.removeItem('retal-'+k));location.reload()}}document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem('retal-lang',lang);render()});$('#lang-toggle').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('retal-lang',lang);render()};$('#back').onclick=()=>{if(stage>1){stage--;save();render()}};$('#next').onclick=()=>{if(stage===7){restartConfirm();return}let req=stage===2?candles.length===6:stage===3?stars.length===5:stage===4?gifts.length===3:stage===5?challenges.length===3:true;if(!req){toast(lang==='ar'?'أكملي المطلوب أولًا':'Finish this stage first');return}stage++;save();render()};$('#help').onclick=()=>{if(stage===3){modal(`<h2>${lang==='ar'?'اختاري من يساعدكِ':'Choose your helper'}</h2><div class="characters"><button id="rainbow-help"><img src="rainbow-dash.png" alt="Rainbow Dash"></button><button id="buttercup-help"><img src="buttercup.png" alt="Buttercup"></button></div><p>${lang==='ar'?'اختاري شخصية للحصول على تلميحة.':'Choose a character for a hint.'}</p><button id="close-modal">${tr('close')}</button>`);$('#rainbow-help').onclick=()=>modal(`<h2>Rainbow Dash</h2><p>${lang==='ar'?'ابحثي قرب الأشجار والزهور؛ قد تكون النجمة قريبة.':'Look near the trees and flowers. A star may be close.'}</p><button id="close-modal">${tr('close')}</button>`);$('#buttercup-help').onclick=()=>modal(`<h2>Buttercup</h2><p>${lang==='ar'?'تفقدي الأماكن الهادئة وحواف الحديقة.':'Check the quiet corners and the edges of the garden.'}</p><button id="close-modal">${tr('close')}</button>`);}else{modal(`<h2>${lang==='ar'?'تلميحة صغيرة':'A little hint'}</h2><p>${tr('hint')[Math.max(0,stage-2)]||tr('hint')[0]}</p><button id="close-modal">${tr('close')}</button>`);}};$('#bag').onclick=()=>modal(`<h2>${tr('bag')}</h2><p>${tools.length?tools.join(' · '):(lang==='ar'?'لم تجمعي أدوات بعد.':'Your bag is still empty.')}</p><button id="close-modal">${tr('close')}</button>`);$('#restart').onclick=restartConfirm;$('#modal').onclick=e=>{if(e.target.id==='modal')close()};document.addEventListener('click',e=>{if(e.target.id==='close-modal')close()});render()})();
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --sky: #95D2EC;
+  --purple: #4E2A84;
+  --pink: #F8C8D0;
+  --lilac: #CFA8FF;
+  --cream: #FFF9F5;
+  --white: #FFFFFF;
+  --text: #4E2A84;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--text);
+  background: linear-gradient(145deg, var(--sky), var(--lilac), var(--pink));
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  color: var(--purple);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px #4e2a8425;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 4px;
+}
+
+#game {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.language-card,
+.cover-frame {
+  width: min(100%, 760px);
+  padding: clamp(28px, 6vw, 65px);
+  text-align: center;
+  background: #fff9f5ee;
+  border: 3px solid white;
+  border-radius: 34px;
+  box-shadow: 0 15px 45px #4e2a8420;
+  outline: 2px dashed var(--lilac);
+  outline-offset: -13px;
+}
+
+.cover-frame h1,
+.language-card h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--purple);
+  font-size: clamp(30px, 6vw, 54px);
+  line-height: 1.2;
+}
+
+.cover-frame p {
+  color: #7959a6;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.cover-decoration,
+.decorative-stars {
+  color: #bd8ce8;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.language-buttons,
+.language-buttons button {
+  display: flex;
+  gap: 14px;
+}
+
+.language-buttons {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.language-buttons button,
+.main-button,
+.secondary-button,
+#game-footer button {
+  border-radius: 30px;
+  padding: 13px 24px;
+  background: white;
+  border: 2px solid var(--lilac);
+  font-weight: 700;
+}
+
+.main-button {
+  background: var(--pink);
+  border-color: white;
+  margin: 20px 0;
+}
+
+.secondary-button {
+  background: var(--sky);
+}
+
+#hud {
+  width: min(100%, 1100px);
+  margin: 20px auto 12px;
+  padding: 15px 22px;
+  background: #fff9f5eF;
+  border-radius: 22px;
+}
+
+#hud > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #eadcf7;
+}
+
+#progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--pink), var(--lilac), var(--sky));
+  transition: width .5s ease;
+}
+
+#game-screen {
+  flex: 1;
+  width: min(100% - 30px, 1100px);
+  min-height: 500px;
+  margin: 0 auto 20px;
+  padding: 25px;
+  border: 3px solid white;
+  border-radius: 30px;
+  background: linear-gradient(160deg, #fff9f5, #f5eaff);
+  box-shadow: 0 12px 35px #4e2a841c;
+  position: relative;
+  overflow: hidden;
+}
+
+#scene {
+  min-height: 450px;
+  text-align: center;
+}
+
+#scene h1,
+#scene h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--purple);
+}
+
+#scene p {
+  line-height: 1.7;
+}
+
+#scene button {
+  margin: 8px;
+  padding: 13px 20px;
+  border-radius: 18px;
+  background: white;
+  border: 2px solid var(--lilac);
+  font-weight: 700;
+}
+
+.scene-card {
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 25px;
+  background: white;
+  border: 2px solid var(--pink);
+  border-radius: 25px;
+}
+
+.scene-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  max-width: 700px;
+  margin: 25px auto;
+}
+
+.scene-options button {
+  min-height: 90px;
+  background: #fff;
+}
+
+.scene-options button.correct {
+  background: #e5f7ed;
+  border-color: #9bcdb1;
+}
+
+#game-footer {
+  width: min(100% - 30px, 1100px);
+  margin: 0 auto 20px;
+  padding: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #fff9f5ed;
+  border-radius: 22px;
+}
+
+#inventory-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+#inventory-items span {
+  padding: 8px 12px;
+  border-radius: 15px;
+  background: #f1e5ff;
+  font-size: 13px;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #30204480;
+}
+
+.popup.hidden,
+.hidden {
+  display: none !important;
+}
+
+.popup-content {
+  position: relative;
+  width: min(100%, 500px);
+  padding: 35px 25px;
+  text-align: center;
+  background: var(--cream);
+  border: 3px solid white;
+  border-radius: 28px;
+  box-shadow: 0 15px 50px #24133340;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  font-size: 28px;
+}
+
+#toast {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  padding: 12px 20px;
+  border-radius: 20px;
+  background: var(--purple);
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="rtl"] #hud > div:first-child {
+  flex-direction: row-reverse;
+}
+
+@media (max-width: 600px) {
+  .screen {
+    padding: 14px;
+  }
+
+  #game-screen {
+    min-height: 420px;
+    padding: 15px;
+  }
+
+  #scene {
+    min-height: 390px;
+  }
+
+  #game-footer {
+    gap: 7px;
+  }
+
+  #game-footer button {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+}
