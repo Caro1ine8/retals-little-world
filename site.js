@@ -1,58 +1,377 @@
-const $=id=>document.getElementById(id);
-const words={
-en:{stages:["THE ENTRANCE","THE BIRTHDAY ROOM","YOUR OWN LITTLE WORLD","THE SECRET GARDEN","THE THREE CHALLENGES","THE LITTLE PAUSE","THE FINAL SURPRISE"],help:"HELP",bag:"BAG",back:"BACK",next:"NEXT",restart:"RESTART",progress:"YOUR ADVENTURE",welcome:"WELCOME, BIRTHDAY GIRL",sub:"your own little birthday adventure",open:"OPEN YOUR BIRTHDAY SURPRISE",ready:"ARE YOU READY, RETAL?",play:"LET'S PLAY!",cake:"Tap the cake to make a wish",stars:"Find the five hidden stars",choose:"Choose your surprise",boxes:"Open all three boxes",hint:"HINT",hint0:"Open the cover to begin your birthday adventure.",hint1:"Tap the cake itself. The candles are already on top of it.",hint2:"Look around the garden for five hidden stars.",hint3:"Open each of the three gift boxes on the table.",hint4:"Use the map, potion and key challenges in order. You can retry any choice.",hint5:"There is no task here. Take a little pause, then continue.",hint6:"Open the envelope to read your letter.",map:"Choose the path that reaches the bridge",flower:"Choose the flower with the glowing center",lock:"Choose the lock with the crescent symbol",wrong:"Not this one — try another choice.",right:"That's the one! The way is clear.",bridge:"The bridge is glowing!",gate:"The gate is open!",pause:"Take a little moment for yourself.",continue:"CONTINUE",letter:"A LITTLE LETTER FOR YOU",openLetter:"OPEN THE LETTER",again:"PLAY AGAIN",complete:"LEVEL COMPLETED!",allStars:"All five stars found!",allGifts:"All three tools collected!",tools:"YOUR COLLECTED TOOLS",empty:"Your little bag is empty for now.",gift:"Added to your little bag!",restartAsk:"Start again from the beginning? Your saved progress will be cleared.",yes:"YES, RESTART",cancel:"CANCEL",letterText:"Dear Retal,\\n\\nI hope this little world brings you a smile and reminds you how loved and appreciated you are.\\n\\nWith love,\\nCaro",photo:"Your photo will appear here."},
-ar:{stages:["البداية","غرفة عيد الميلاد","عالمك الخاص","الحديقة السرية","التحديات الثلاثة","استراحة صغيرة","المفاجأة الأخيرة"],help:"مساعدة",bag:"الحقيبة",back:"السابق",next:"التالي",restart:"إعادة",progress:"مغامرتك",welcome:"أهلًا بكِ يا صاحبة العيد",sub:"مغامرتك الصغيرة الخاصة بعيد ميلادك",open:"افتحي مفاجأة عيد ميلادك",ready:"هل أنتِ مستعدة يا ريتال؟",play:"لنبدأ!",cake:"اضغطي على الكعكة وتمني أمنية",stars:"اكتشفي النجوم الخمس المخفية",choose:"اختاري مفاجأتك",boxes:"افتحي الصناديق الثلاثة",hint:"تلميح",hint0:"افتحي الغلاف لتبدئي مغامرة عيد ميلادك.",hint1:"اضغطي على الكعكة نفسها. الشموع موجودة فوقها بالفعل.",hint2:"ابحثي في الحديقة عن خمس نجوم مخفية.",hint3:"افتحي صناديق الهدايا الثلاثة الموجودة على الطاولة.",hint4:"استخدمي تحديات الخريطة والجرعة والمفتاح بالترتيب. يمكنك إعادة المحاولة.",hint5:"لا توجد مهمة هنا. خذي استراحة صغيرة ثم تابعي.",hint6:"افتحي الظرف لقراءة رسالتك.",map:"اختاري الطريق الذي يصل إلى الجسر",flower:"اختاري الزهرة التي يتوهج قلبها",lock:"اختاري القفل الذي يحمل رمز الهلال",wrong:"ليس هذا الاختيار، حاولي مرة أخرى.",right:"هذا هو الاختيار الصحيح! الطريق أصبح واضحًا.",bridge:"الجسر يتلألأ الآن!",gate:"البوابة مفتوحة!",pause:"خذي لحظة صغيرة لنفسك.",continue:"متابعة",letter:"رسالة صغيرة لكِ",openLetter:"افتحي الرسالة",again:"العبي مرة أخرى",complete:"اكتملت المرحلة!",allStars:"وجدتِ النجوم الخمس كلها!",allGifts:"جمعتِ الأدوات الثلاث كلها!",tools:"الأدوات التي جمعتِها",empty:"حقيبتك الصغيرة فارغة حاليًا.",gift:"أُضيفت إلى حقيبتك!",restartAsk:"هل تريدين البدء من جديد؟ سيُحذف تقدمك المحفوظ.",yes:"نعم، ابدئي من جديد",cancel:"إلغاء",letterText:"إلى ريتال،\\n\\nأتمنى أن يمنحكِ هذا العالم الصغير ابتسامة، ويذكّركِ دائمًا بمدى محبتكِ وتقديركِ.\\n\\nبكل الحب،\\nCaro",photo:"ستظهر صورتكِ هنا."}
+
+const $ = (id) => document.getElementById(id);
+
+const translations = {
+  en: {
+    ready: "ARE YOU READY, RETAL?",
+    play: "LET'S PLAY!",
+    welcome: "WELCOME, BIRTHDAY GIRL",
+    intro: "your own little birthday adventure",
+    open: "OPEN YOUR BIRTHDAY SURPRISE",
+    cake: "Tap the cake!",
+    garden: "Find the hidden stars!",
+    stars: "STARS",
+    gifts: "Open all three gifts!",
+    challenges: "Choose the correct path",
+    pause: "Take a little moment for yourself.",
+    continue: "CONTINUE",
+    back: "BACK",
+    next: "NEXT",
+    help: "HELP",
+    bag: "BAG",
+    restart: "RESTART",
+    collected: "You found a star!",
+    allStars: "All stars collected!",
+    gate: "THE GATE IS OPEN!",
+    wrong: "Not quite! Try again.",
+    completed: "LEVEL COMPLETED!",
+    openLetter: "OPEN THE LETTER",
+    letter: "A LITTLE LETTER FOR YOU",
+    replay: "PLAY AGAIN",
+    map: "THE MAGIC MAP",
+    potion: "THE LUCKY POTION",
+    key: "THE SECRET KEY",
+    tools: "All tools collected!",
+    hint: "Look for the sparkling details!",
+    stages: [
+      "THE ENTRANCE",
+      "THE BIRTHDAY ROOM",
+      "YOUR OWN LITTLE WORLD",
+      "THE SECRET GARDEN",
+      "THE THREE CHALLENGES",
+      "THE LITTLE PAUSE",
+      "THE FINAL SURPRISE"
+    ]
+  },
+  ar: {
+    ready: "هل أنتِ مستعدة يا ريتال؟",
+    play: "لنبدأ!",
+    welcome: "أهلًا بكِ يا صاحبة العيد",
+    intro: "مغامرتك الصغيرة الخاصة بعيد ميلادك",
+    open: "افتحي مفاجأة عيد ميلادك",
+    cake: "اضغطي على الكعكة!",
+    garden: "اكتشفي النجوم المخفية!",
+    stars: "نجوم",
+    gifts: "افتحي الهدايا الثلاث!",
+    challenges: "اختاري الطريق الصحيح",
+    pause: "خذي لحظة صغيرة لنفسك.",
+    continue: "متابعة",
+    back: "السابق",
+    next: "التالي",
+    help: "مساعدة",
+    bag: "الحقيبة",
+    restart: "إعادة",
+    collected: "لقد وجدتِ نجمة!",
+    allStars: "جمعتِ كل النجوم!",
+    gate: "البوابة مفتوحة!",
+    wrong: "ليس هذا الاختيار الصحيح، حاولي مرة أخرى.",
+    completed: "اكتملت المرحلة!",
+    openLetter: "افتحي الرسالة",
+    letter: "رسالة صغيرة لكِ",
+    replay: "العبي مرة أخرى",
+    map: "الخريطة السحرية",
+    potion: "الجرعة المحظوظة",
+    key: "المفتاح السري",
+    tools: "جمعتِ كل الأدوات!",
+    hint: "ابحثي عن التفاصيل المتلألئة!",
+    stages: [
+      "المدخل",
+      "غرفة عيد الميلاد",
+      "عالمك الخاص",
+      "الحديقة السرية",
+      "التحديات الثلاثة",
+      "استراحة صغيرة",
+      "المفاجأة الأخيرة"
+    ]
+  }
 };
-let lang="en",stage=0,ready=false,cakeDone=false,stars=new Set(),gifts=new Set(),ch=[false,false,false],letterOpen=false,timer;
-const t=k=>words[lang][k]||k;
-const svg=s=>`<svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".86"><ellipse cy="20" rx="58" ry="22"/><circle cx="-28" cy="7" r="27"/><circle cy="-4" r="34"/><circle cx="35" cy="9" r="25"/></g>`;
-const flower=(x,y,c="#f6bfd1")=>`<g transform="translate(${x} ${y})"><path d="M0 0v45" stroke="#5e9d70" stroke-width="5"/><g fill="${c}"><ellipse cy="-13" rx="10" ry="16"/><ellipse cy="13" rx="10" ry="16"/><ellipse cx="-13" rx="16" ry="10"/><ellipse cx="13" rx="16" ry="10"/></g><circle r="8" fill="#f7df91"/></g>`;
-const pony=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="58" ry="42" fill="#78c9ef" stroke="white" stroke-width="5"/><path d="M-35 -25Q-65 -78 -28 -88Q-10 -64 -8 -42Q20 -92 43 -70Q39 -39 20 -23" fill="#e95c9a" stroke="white" stroke-width="4"/><ellipse cx="34" cy="-37" rx="27" ry="32" fill="#78c9ef" stroke="white" stroke-width="5"/><circle cx="43" cy="-40" r="5" fill="#34244f"/><path d="M53 -23q10 7 17 -2M-25 35v32m30 -30v30m35 -36v36" fill="none" stroke="#78c9ef" stroke-width="13" stroke-linecap="round"/></g>`;
-const girl=(x,y)=>`<g transform="translate(${x} ${y})"><circle cy="-54" r="34" fill="#f5c7a8" stroke="white" stroke-width="5"/><path d="M-34 -65q-8 -53 34 -49q42 2 39 54q-17 -26 -35 -22q-19 18 -38 17" fill="#4b342d"/><path d="M-27 -23q27 -15 54 0l20 85h-95z" fill="#72c85d" stroke="white" stroke-width="5"/><path d="M-40 5l-29 42m96 -42l29 42" stroke="#f5c7a8" stroke-width="13" stroke-linecap="round"/><path d="M-20 60l-8 37m42 -37l8 37" stroke="#3e315d" stroke-width="13" stroke-linecap="round"/><circle cx="-11" cy="-56" r="4"/><circle cx="12" cy="-56" r="4"/></g>`;
-const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v130" stroke="#8b654f" stroke-width="25"/><circle cx="-32" cy="-15" r="55" fill="#83bd8c"/><circle cx="25" cy="-42" r="65" fill="#9bcf9b"/><circle cx="55" r="42" fill="#79b981"/></g>`;
-const sky=(ground="#a9d8aa")=>`<rect width="1000" height="620" fill="#a8def0"/>${cloud(130,105,1.1)}${cloud(800,90,.85)}<circle cx="870" cy="105" r="45" fill="#fff2b8"/><path d="M0 385Q170 330 350 390T700 380T1000 375V620H0Z" fill="${ground}"/><path d="M0 465Q240 420 470 470T1000 450V620H0Z" fill="#91c99b"/>`;
-const cake=()=>`<g transform="translate(500 355)"><ellipse cy="145" rx="205" ry="25" fill="#8b75a0" opacity=".2"/><path d="M-165 25h330v110q0 20-22 20h-286q-22 0-22-20z" fill="#f3a9c1" stroke="white" stroke-width="8"/><path d="M-165 25q35 24 68 0t66 0t66 0t65 0" fill="none" stroke="#fff5f7" stroke-width="16"/><path d="M-135 -65h270v92h-270z" fill="#fff0df" stroke="white" stroke-width="8"/><path d="M-135 -65q35 24 68 0t66 0t66 0t65 0" fill="none" stroke="#f6b7cd" stroke-width="17"/><path d="M-100 -65v-68m70 68v-68m70 68v-68m70 68v-68" stroke="#8d67b3" stroke-width="8" stroke-linecap="round"/><path d="M-100 -142q-17 -20 0 -34q17 14 0 34m70 0q-17 -20 0 -34q17 14 0 34m70 0q-17 -20 0 -34q17 14 0 34m70 0q-17 -20 0 -34q17 14 0 34" fill="#f8d77f"/></g>`;
-function toast(s){$("toast").textContent=s;$("toast").classList.remove("hidden");clearTimeout(timer);timer=setTimeout(()=>$("toast").classList.add("hidden"),1800)}
-function copy(title,sub){return `<div class="scene-copy"><h1>${title}</h1><p>${sub}</p></div>`}
-function giftSvg(c){return `<svg viewBox="0 0 140 140"><ellipse cx="70" cy="126" rx="48" ry="8" fill="#80619a" opacity=".18"/><rect x="22" y="48" width="96" height="70" rx="9" fill="${c}" stroke="white" stroke-width="5"/><rect x="16" y="38" width="108" height="22" rx="7" fill="#fff8f6" stroke="white" stroke-width="4"/><path d="M63 39q-42 -40 -40 -8q2 18 40 8q42 -40 44 -8q2 18 -44 8" fill="#d89abc" stroke="white" stroke-width="4"/><rect x="62" y="40" width="16" height="78" fill="#fff5e8"/></svg>`}
-function saveProgress(){
- try{localStorage.setItem("retalBirthdayV2",JSON.stringify({lang,stage,ready,cakeDone,stars:[...stars],gifts:[...gifts],ch,letterOpen}));}catch(e){}
+
+let language = localStorage.getItem("retal-language") || "en";
+let stage = Number(localStorage.getItem("retal-stage") || 0);
+let stars = JSON.parse(localStorage.getItem("retal-stars") || "[]");
+let tools = JSON.parse(localStorage.getItem("retal-tools") || "[]");
+let cakeDone = localStorage.getItem("retal-cake") === "true";
+let challenges = JSON.parse(localStorage.getItem("retal-challenges") || "[]");
+let toastTimer;
+
+const stageNames = () => translations[language].stages;
+
+function save() {
+  localStorage.setItem("retal-language", language);
+  localStorage.setItem("retal-stage", stage);
+  localStorage.setItem("retal-stars", JSON.stringify(stars));
+  localStorage.setItem("retal-tools", JSON.stringify(tools));
+  localStorage.setItem("retal-cake", cakeDone);
+  localStorage.setItem("retal-challenges", JSON.stringify(challenges));
 }
-function restoreProgress(){
- try{
-  const p=JSON.parse(localStorage.getItem("retalBirthdayV2")||"null");
-  if(!p)return false;
-  if(p.lang==="ar"||p.lang==="en")lang=p.lang;
-  stage=Math.max(0,Math.min(6,Number(p.stage)||0));
-  ready=!!p.ready;cakeDone=!!p.cakeDone;
-  stars=new Set(p.stars||[]);gifts=new Set(p.gifts||[]);
-  ch=Array.isArray(p.ch)&&p.ch.length===3?p.ch.map(Boolean):[false,false,false];
-  letterOpen=!!p.letterOpen;
-  return true;
- }catch(e){return false}
+
+function chooseLanguage(lang) {
+  language = lang;
+  save();
+  $("language").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  document.body.dir = lang === "ar" ? "rtl" : "ltr";
+  render();
 }
-function draw(){
- saveProgress();
- document.body.dir=lang==="ar"?"rtl":"ltr";$("stage-no").textContent=String(stage+1).padStart(2,"0")+" / 07";$("stage-title").textContent=t("stages")[stage];$("progress-name").textContent=t("progress");$("progress-count").textContent=(stage+1)+" / 7";$("progress").style.width=(stage/6*100)+"%";$("bag-count").textContent=gifts.size;$("back").disabled=stage===0;
- $("next").textContent=stage===6?t("again"):stage===5?t("continue"):t("next");
- $("next").disabled=stage===0||(stage===1&&!cakeDone)||(stage===2&&stars.size<5)||(stage===3&&gifts.size<3)||(stage===4&&!ch.every(Boolean))||stage===5;
- const art=$("art"),ui=$("ui");art.innerHTML="";ui.innerHTML="";ui.className="scene-ui";
- if(stage===0){art.innerHTML=svg(`<rect width="1000" height="620" fill="#c9b4eb"/>${cloud(130,120,1.2)}${cloud(830,140)}<path d="M0 520Q220 430 500 520T1000 500V620H0Z" fill="#fff" opacity=".45"/><rect x="35" y="30" width="930" height="560" rx="38" fill="none" stroke="white" stroke-width="5" stroke-dasharray="5 12"/>`);ui.innerHTML=copy(ready?t("ready"):t("welcome"),t("sub"))+`<button class="action primary" id="start">${ready?t("play"):t("open")}</button>`;$("start").onclick=()=>{if(!ready)ready=true;else stage=1;draw()};}
- if(stage===1){art.innerHTML=svg(`${sky("#d9c9ee")}<rect y="360" width="1000" height="260" fill="#e9dafa"/><path d="M0 400h1000" stroke="white" stroke-width="9"/><path d="M125 200q-25 -50 15 -72q40 22 15 72zM825 210q-25 -50 15 -72q40 22 15 72z" fill="#f5a9c7"/>${cake()}`);ui.innerHTML=copy("THE BIRTHDAY ROOM",t("cake"))+`<button class="hotspot" id="cake-hit" style="left:32%;top:29%;width:36%;height:49%" aria-label="Tap cake"></button>`;$("cake-hit").onclick=()=>{cakeDone=true;toast(lang==="ar"?"أطفأتِ شموع الكعكة!":"You blew out the candles!");draw()};}
- if(stage===2){art.innerHTML=svg(`${sky("#9dcc9d")}${tree(90,390,1.1)}${tree(900,385,1.15)}<path d="M300 620Q420 460 500 410Q590 480 700 620" fill="#e6d8ef"/>${flower(170,500)}${flower(270,550,"white")}${flower(760,520,"#f7d78c")}${pony(330,395)}${girl(665,395)}`);let pos=[[14,38],[44,28],[76,40],[27,67],[67,72]];ui.innerHTML=copy("YOUR OWN LITTLE WORLD",t("stars"))+pos.map((p,i)=>`<button class="star ${stars.has(i)?"found":""}" data-star="${i}" style="left:${p[0]}%;top:${p[1]}%">${stars.has(i)?"✦":""}</button>`).join("")+`<div class="counter">${stars.size}/5</div>`;ui.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{stars.add(+b.dataset.star);toast(stars.size===5?t("allStars"):t("right"));draw()});}
- if(stage===3){art.innerHTML=svg(`${sky("#9bc99c")}${tree(90,400)}${tree(900,390)}<path d="M0 485Q240 430 500 490T1000 475V620H0Z" fill="#83bd8b"/><ellipse cx="500" cy="465" rx="275" ry="85" fill="#e8d6ee"/><rect x="250" y="360" width="500" height="25" rx="12" fill="#9b6f8e"/><path d="M280 380v110m440-110v110" stroke="#9b6f8e" stroke-width="18"/>${flower(150,510)}${flower(850,510,"white")}`);let x=[24,43,62],c=["#f2b2c9","#9edcf0","#c9adf0"];ui.innerHTML=copy("THE SECRET GARDEN",t("boxes"))+x.map((v,i)=>`<button class="gift" data-gift="${i}" style="left:${v}%;top:52%">${giftSvg(c[i])}</button>`).join("")+`<div class="counter">${gifts.size}/3</div>`;ui.querySelectorAll("[data-gift]").forEach(b=>b.onclick=()=>{gifts.add(+b.dataset.gift);toast(t("gift"));draw()});}
- if(stage===4){art.innerHTML=svg(`${sky("#9fcd9c")}${tree(70,400)}${tree(930,400)}<path d="M0 480Q200 430 390 475T750 465T1000 480V620H0Z" fill="#8ec391"/><path d="M100 510Q250 430 390 510T670 505T900 500" fill="none" stroke="#ead8ef" stroke-width="75" stroke-linecap="round"/><path d="M430 475q60 -55 120 0" fill="none" stroke="#9bd8ec" stroke-width="42"/><g transform="translate(830 335)"><path d="M-50 130V-40q50 -75 100 0v170" fill="#9c7cb5" stroke="white" stroke-width="8"/></g>`);let n=ch.findIndex(v=>!v);if(n<0){ui.innerHTML=copy(t("complete"),t("gate"))}else{let title=[t("map"),t("flower"),t("lock")][n],icons=n===0?["↗","✦","↘"]:n===1?["✿","❀","✿"]:["○","◇","☾"];let correct=[1,2,2][n];ui.innerHTML=copy("THE THREE CHALLENGES",t("choose"))+`<div class="challenge"><h2>${title}</h2><p>${n+1} / 3</p><div class="choices">${icons.map((v,i)=>`<button class="choice" data-choice="${i}"><span>${v}</span>${["A","B","C"][i]}</button>`).join("")}</div></div>`;ui.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{if(+b.dataset.choice===correct){ch[n]=true;toast(n===0?t("right"):n===1?t("bridge"):t("gate"));draw()}else toast(t("wrong"))})}}
- if(stage===5){art.innerHTML=svg(`${sky("#d9c7ee")}<path d="M0 440Q250 380 500 445T1000 430V620H0Z" fill="#d5c6eb"/><path d="M0 520Q200 470 430 530T1000 500V620H0Z" fill="#c3dcbf"/><g fill="none" stroke="white" stroke-width="5"><path d="M230 210q-55 -35 -90 10q35 42 90 -10q55 -35 90 10q-35 42 -90 -10"/><path d="M730 250q-45 -30 -78 8q30 35 78 -8q45 -30 78 8q-30 35 -78 -8"/></g>`);ui.innerHTML=copy("THE LITTLE PAUSE",t("pause"))+`<button class="action primary" id="pause-next">${t("continue")}</button>`;$("pause-next").onclick=()=>{stage=6;draw()};}
- if(stage===6){art.innerHTML=svg(`${sky("#f0d8e8")}<path d="M0 480Q250 430 500 480T1000 470V620H0Z" fill="#d7c5eb"/><path d="M110 120q40 -45 80 0q-40 40 -80 0m620 30q40 -45 80 0q-40 40 -80 0" fill="#f4b7cf"/>`);if(!letterOpen){ui.innerHTML=copy("THE FINAL SURPRISE",t("letter"))+`<button class="envelope" id="envelope"><svg viewBox="0 0 240 170"><rect x="12" y="35" width="216" height="120" rx="12" fill="#f7c9d8" stroke="white" stroke-width="7"/><path d="M15 45l105 80L225 45" fill="#fff0f3" stroke="white" stroke-width="6"/><path d="M88 35q-35 -40 -44 -10q-4 25 44 18q35 -40 47 -12q4 25 -47 12" fill="#b58bd1" stroke="white" stroke-width="5"/></svg></button><div class="counter">${t("openLetter")}</div>`;$("envelope").onclick=()=>{letterOpen=true;draw()}}else{ui.innerHTML=`<div class="letter"><h2>${t("letter")}</h2><p>${t("letterText")}</p><div class="photo">${t("photo")}</div></div>`}}
+
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.add("hidden"), 2200);
 }
-function modal(title,body,buttons){$("modal").innerHTML=`<div class="modal-bg"><div class="modal-card"><h2>${title}</h2>${body}<div class="modal-actions">${buttons}</div></div></div>`}
-function closeModal(){$("modal").innerHTML=""}
-function restart(){modal(t("restart"),`<p>${t("restartAsk")}</p>`,`<button class="primary" id="yes">${t("yes")}</button><button id="no">${t("cancel")}</button>`);$("yes").onclick=()=>{stage=0;ready=false;cakeDone=false;stars.clear();gifts.clear();ch=[false,false,false];letterOpen=false;closeModal();draw()};$("no").onclick=closeModal}
-function help(){modal(t("help"),`<p>${t("hint"+stage)}</p>`,`<button class="primary" id="close">${t("continue")}</button>`);$("close").onclick=closeModal}
-function bag(){let items=[...gifts].map(i=>`<div class="item">${[t("map"),"THE LUCKY POTION",t("lock")][i]}</div>`).join("");modal(t("bag"),items?`<div class="inventory">${items}</div>`:`<p>${t("empty")}</p>`,`<button class="primary" id="close">${t("continue")}</button>`);$("close").onclick=closeModal}
-document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;$("language").classList.add("hidden");$("game").classList.remove("hidden");document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));draw()});
-if(restoreProgress()){$("language").classList.add("hidden");$("game").classList.remove("hidden");document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));draw();}
-$("lang").onclick=()=>{lang=lang==="en"?"ar":"en";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));draw()};
-$("help").onclick=help;$("bag").onclick=bag;$("restart").onclick=restart;$("back").onclick=()=>{if(stage>0){stage--;draw()}};
-$("next").onclick=()=>{if(stage===6){restart();return}if(stage===0)stage=1;else if(stage===1&&cakeDone)stage=2;else if(stage===2&&stars.size===5)stage=3;else if(stage===3&&gifts.size===3)stage=4;else if(stage===4&&ch.every(Boolean))stage=5;else return;draw()};
+
+function button(text, action, primary = false) {
+  const btn = document.createElement("button");
+  btn.textContent = text;
+  if (primary) btn.classList.add("primary");
+  btn.addEventListener("click", action);
+  return btn;
+}
+
+function heading(text, tag = "h2") {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  $("ui").appendChild(el);
+  return el;
+}
+
+function paragraph(text) {
+  const el = document.createElement("p");
+  el.textContent = text;
+  $("ui").appendChild(el);
+  return el;
+}
+
+function render() {
+  const t = translations[language];
+  $("stage-no").textContent = String(stage + 1).padStart(2, "0") + " / 07";
+  $("stage-title").textContent = stageNames()[stage];
+  $("progress").style.width = ((stage + 1) / 7 * 100) + "%";
+  $("bag-count").textContent = tools.length;
+  $("back").textContent = t.back;
+  $("next").textContent = t.next;
+  $("help").textContent = t.help;
+  $("bag").firstChild.textContent = t.bag + " ";
+  $("restart").textContent = t.restart;
+  $("lang").textContent = language === "en" ? "العربية" : "English";
+
+  $("art").innerHTML = "";
+  $("ui").innerHTML = "";
+
+  const scenes = [
+    entrance,
+    birthdayRoom,
+    littleWorld,
+    secretGarden,
+    challengesScene,
+    littlePause,
+    finalSurprise
+  ];
+
+  scenes[stage]();
+}
+
+function entrance() {
+  const t = translations[language];
+  heading(t.welcome, "h1");
+  paragraph(t.intro);
+  $("ui").appendChild(button(t.open, () => {
+    $("ui").innerHTML = "";
+    heading(t.ready, "h1");
+    $("ui").appendChild(button(t.play, () => goTo(1), true));
+  }, true));
+}
+
+function birthdayRoom() {
+  const t = translations[language];
+  heading(t.stages[1], "h1");
+  paragraph(t.cake);
+
+  const cake = document.createElement("button");
+  cake.className = "cake";
+  cake.innerHTML = '<span class="cake-candles">🕯️ 🕯️ 🕯️</span><span class="cake-top">♡</span><span class="cake-middle"></span><span class="cake-bottom"></span>';
+  cake.style.cssText = "font-size:65px;background:#f8c8d0;border:5px solid white;border-radius:28px;padding:25px;box-shadow:0 12px 30px #4e2a8422";
+  cake.addEventListener("click", () => {
+    cakeDone = true;
+    save();
+    cake.querySelector(".cake-candles").textContent = "✨ ✨ ✨";
+    showToast("🎉 " + t.completed);
+  });
+  $("ui").appendChild(cake);
+  $("ui").appendChild(button(t.next, () => {
+    if (!cakeDone) return showToast(t.cake);
+    goTo(2);
+  }, true));
+}
+
+function littleWorld() {
+  const t = translations[language];
+  heading(t.stages[2], "h1");
+  paragraph(t.garden);
+  paragraph(`${stars.length}/5 ${t.stars}`);
+
+  const characters = document.createElement("div");
+  characters.style.cssText = "font-size:60px;display:flex;gap:20px;justify-content:center";
+  characters.textContent = "🦄 🌼";
+  $("ui").appendChild(characters);
+
+  for (let i = 0; i < 5; i++) {
+    if (!stars.includes(i)) {
+      $("ui").appendChild(button("✦", () => {
+        stars.push(i);
+        save();
+        showToast(t.collected);
+        render();
+      }));
+    }
+  }
+
+  if (stars.length >= 5) {
+    heading(t.allStars);
+    $("ui").appendChild(button(t.gate, () => goTo(3), true));
+  }
+}
+
+function secretGarden() {
+  const t = translations[language];
+  heading(t.stages[3], "h1");
+  paragraph(t.gifts);
+
+  const gifts = [
+    {name: t.map, color: "#f8c8d0", icon: "🗺️"},
+    {name: t.potion, color: "#95d2ec", icon: "🧪"},
+    {name: t.key, color: "#cfa8ff", icon: "🗝️"}
+  ];
+
+  gifts.forEach((gift, index) => {
+    const giftButton = button(gift.icon + " " + gift.name, () => {
+      if (!tools.includes(index)) {
+        tools.push(index);
+        save();
+        showToast(gift.name);
+        render();
+      }
+    });
+    giftButton.style.background = gift.color;
+    $("ui").appendChild(giftButton);
+    if (tools.includes(index)) paragraph("✓ " + gift.name);
+  });
+
+  if (tools.length === 3) {
+    paragraph(t.tools);
+    $("ui").appendChild(button(t.next, () => goTo(4), true));
+  }
+}
+
+function challengesScene() {
+  const t = translations[language];
+  heading(t.stages[4], "h1");
+
+  const tasks = [
+    {label: t.challenges, answer: 1},
+    {label: language === "ar" ? "اختاري الزهرة الصحيحة" : "Choose the correct flower", answer: 2},
+    {label: language === "ar" ? "اختاري القفل الصحيح" : "Choose the correct lock", answer: 0}
+  ];
+
+  tasks.forEach((task, index) => {
+    heading(task.label, "h3");
+    if (!challenges.includes(index)) {
+      const choices = document.createElement("div");
+      choices.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;justify-content:center";
+      for (let n = 0; n < 3; n++) {
+        choices.appendChild(button(["A", "B", "C"][n], () => {
+          if (n === task.answer) {
+            challenges.push(index);
+            save();
+            showToast("✨ " + t.completed);
+            render();
+          } else {
+            showToast(t.wrong);
+          }
+        }));
+      }
+      $("ui").appendChild(choices);
+    } else {
+      paragraph("✓");
+    }
+  });
+
+  if (challenges.length === 3) {
+    heading(t.completed);
+    $("ui").appendChild(button(t.next, () => goTo(5), true));
+  }
+}
+
+function littlePause() {
+  const t = translations[language];
+  heading(t.stages[5], "h1");
+  paragraph(t.pause);
+  const butterflies = document.createElement("div");
+  butterflies.textContent = "🦋 ✨ 🦋 ✨";
+  butterflies.style.fontSize = "42px";
+  $("ui").appendChild(butterflies);
+  $("ui").appendChild(button(t.continue, () => goTo(6), true));
+}
+
+function finalSurprise() {
+  const t = translations[language];
+  heading(t.stages[6], "h1");
+  paragraph(t.letter);
+  $("ui").appendChild(button(t.openLetter, () => {
+    $("ui").innerHTML = "";
+    heading(language === "ar" ? "إلى ريتال" : "Dear Retal", "h1");
+    paragraph(language === "ar"
+      ? "أتمنى أن يكون عامك الجديد مليئًا بالأيام الجميلة والضحكات واللحظات التي تستحق أن تبقى في الذاكرة. صممت لكِ هذا العالم الصغير بكل محبة، وأتمنى أن يجعلك سعيدة."
+      : "I hope your new year is filled with beautiful days, laughter and memories worth keeping. I made this little world for you with love and I hope it makes you smile.");
+    const photo = document.createElement("div");
+    photo.textContent = "♡ YOUR PHOTO HERE ♡";
+    photo.style.cssText = "width:min(75vw,300px);height:220px;display:grid;place-items:center;background:#fff;border:8px solid white;border-radius:20px;box-shadow:0 8px 25px #4e2a8422";
+    $("ui").appendChild(photo);
+    $("ui").appendChild(button(t.replay, () => {
+      if (confirm(language === "ar" ? "هل تريدين البدء من جديد؟" : "Start again?")) {
+        localStorage.clear();
+        location.reload();
+      }
+    }, true));
+  }, true));
+}
+
+function goTo(nextStage) {
+  if (nextStage < 0 || nextStage > 6) return;
+  stage = nextStage;
+  save();
+  render();
+}
+
+$("back").addEventListener("click", () => goTo(Math.max(0, stage - 1)));
+$("next").addEventListener("click", () => {
+  if (stage === 0) return showToast(translations[language].ready);
+  if (stage < 6) goTo(stage + 1);
+});
+$("help").addEventListener("click", () => showToast(translations[language].hint));
+$("bag").addEventListener("click", () => {
+  const t = translations[language];
+  const names = [t.map, t.potion, t.key];
+  showToast(tools.length ? names.filter((_, i) => tools.includes(i)).join(" • ") : t.bag);
+});
+$("restart").addEventListener("click", () => {
+  if (confirm(language === "ar" ? "هل تريدين إعادة اللعبة من البداية؟" : "Restart the game?")) {
+    localStorage.clear();
+    location.reload();
+  }
+});
+$("lang").addEventListener("click", () => {
+  language = language === "en" ? "ar" : "en";
+  save();
+  document.body.dir = language === "ar" ? "rtl" : "ltr";
+  render();
+});
+
+if (localStorage.getItem("retal-language")) {
+  $("language").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  document.body.dir = language === "ar" ? "rtl" : "ltr";
+  render();
+}
