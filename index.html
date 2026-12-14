@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retal's Little World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky-glow"></div>
+  <main class="app-shell">
+    <section id="language-screen" class="screen">
+      <div class="lace-frame">
+        <span class="decor decor-bow">🎀</span><span class="decor decor-star">✦</span>
+        <div class="eyebrow">A LITTLE WORLD MADE WITH LOVE</div>
+        <h1 class="language-title">Choose your language</h1>
+        <p class="subline">اختاري اللغة</p>
+        <div class="language-options">
+          <button class="big-button" data-language="en">ENGLISH</button>
+          <button class="big-button" data-language="ar">العربية</button>
+        </div>
+      </div>
+    </section>
+    <section id="game-screen" class="screen game-screen hidden">
+      <header id="hud" class="hud hidden">
+        <div class="hud-top">
+          <div class="level-label"><span id="level-number">01</span><span id="level-name">THE ENTRANCE</span></div>
+          <div><button id="language-toggle" class="tiny-button">عربي</button><button id="restart-button" class="tiny-button">↻</button></div>
+        </div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <div id="progress-text" class="progress-text">0 / 7 COMPLETED</div>
+      </header>
+      <div id="scene" class="scene scene-entrance"><div id="scene-content"></div></div>
+      <nav class="game-controls">
+        <button id="back-button" class="round-control">←</button>
+        <button id="inventory-button" class="round-control inventory-control">🎒 <span id="inventory-count">0</span></button>
+        <button id="help-button" class="round-control">?</button>
+        <button id="next-button" class="nav-button">NEXT</button>
+      </nav>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button id="modal-close" class="modal-close">×</button><div id="modal-content"></div></div></div>
+  <script src="site.js"></script>
+</body>
+</html>
