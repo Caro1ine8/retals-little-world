@@ -1,60 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#95d2ec">
-  <title>Retal's Little Birthday World</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#95d2ec"><title>Retal's Little Birthday World</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="language-screen" class="language-screen">
-    <div class="language-card lace">
-      <div class="tiny-kicker">A LITTLE WORLD MADE FOR YOU</div>
-      <div class="cover-bow" aria-hidden="true"><i></i><b></b><i></i></div>
-      <h1>Choose your language</h1>
-      <p>اختاري اللغة التي تفضلينها</p>
-      <div class="language-actions">
-        <button class="pill primary" data-language="en">English</button>
-        <button class="pill" data-language="ar">العربية</button>
-      </div>
-      <div class="pearl-line"></div>
-    </div>
+<div id="language-screen" class="language-screen">
+  <div class="language-card lace">
+    <div class="kicker">A LITTLE WORLD MADE FOR YOU</div><div class="bow" aria-hidden="true"><i></i><b></b><i></i></div>
+    <h1>Choose your language</h1><p>اختاري اللغة التي تفضلينها</p>
+    <div class="language-actions"><button class="pill primary" data-language="en">English</button><button class="pill" data-language="ar">العربية</button></div>
+    <div class="pearls"></div>
   </div>
-
-  <main id="game" class="game hidden">
-    <header class="hud lace">
-      <div class="hud-line">
-        <span id="stage-number">01 / 07</span>
-        <strong id="stage-name">THE ENTRANCE</strong>
-        <button id="language-toggle" class="tiny-button">العربية</button>
-      </div>
-      <div class="progress-shell"><div id="progress-fill"></div></div>
-    </header>
-
-    <section id="scene" class="scene scene-entrance" aria-live="polite">
-      <div id="backdrop" class="backdrop"></div>
-      <div id="art" class="art"></div>
-      <div id="scene-ui" class="scene-ui"></div>
-      <div id="sparkle-layer" class="sparkle-layer" aria-hidden="true"></div>
-    </section>
-
-    <div id="toast" class="toast hidden" role="status"></div>
-
-    <footer class="game-footer">
-      <button id="help-button" class="round-control">HELP</button>
-      <button id="bag-button" class="round-control bag-control"><span class="bag-drawing" aria-hidden="true"></span><span id="bag-label">BAG</span><b id="bag-count">0</b></button>
-      <div class="footer-spacer"></div>
-      <button id="back-button" class="round-control">BACK</button>
-      <button id="replay-button" class="round-control">REPLAY</button>
-      <button id="next-button" class="round-control next-control">NEXT</button>
-    </footer>
-    <div class="footer-bottom">
-      <button id="restart-button" class="text-control">RESTART GAME</button>
-    </div>
-  </main>
-
-  <div id="modal-root"></div>
-  <script src="site.js"></script>
-</body>
-</html>
+</div>
+<main id="game" class="game hidden">
+  <header class="hud lace">
+    <div class="hud-row"><span id="stage-number">01 / 07</span><strong id="stage-name">THE ENTRANCE</strong><button id="language-toggle" class="tiny">العربية</button></div>
+    <div class="progress"><div id="progress-fill"></div></div>
+  </header>
+  <section id="scene" class="scene">
+    <div id="backdrop" class="backdrop"></div><div id="art" class="art"></div>
+    <div id="scene-ui" class="scene-ui"></div><div id="sparkles" class="sparkles"></div>
+  </section>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <footer class="footer">
+    <button id="help-button" class="control">HELP</button>
+    <button id="bag-button" class="control bag"><span class="bag-icon"></span><span id="bag-label">BAG</span><b id="bag-count">0</b></button>
+    <span class="spacer"></span><button id="back-button" class="control">BACK</button>
+    <button id="replay-button" class="control">REPLAY</button><button id="next-button" class="control next">NEXT</button>
+  </footer>
+  <button id="restart-button" class="restart">RESTART GAME</button>
+</main>
+<div id="modal-root"></div><script src="site.js"></script>
+</body></html>
