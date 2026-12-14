@@ -1,6 +1,55 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#95d2ec"><title>Retal's Little Birthday World</title><link rel="stylesheet" href="style.css"></head>
-<body><div id="language" class="language"><section class="lang-card"><div class="kicker">A LITTLE WORLD MADE FOR YOU</div><h1>Choose your language</h1><p>اختاري اللغة التي تفضلينها</p><button data-lang="en">English</button><button data-lang="ar">العربية</button><div class="bow">✧</div></section></div>
-<main id="game" class="hidden"><header class="hud"><div class="top"><div><small id="stage-no">01 / 07</small><strong id="stage-title">THE ENTRANCE</strong></div><div><button id="lang">عربي</button><button id="restart">RESTART</button></div></div><div class="track"><i id="progress"></i></div><div class="progress-copy"><span id="progress-name">YOUR ADVENTURE</span><span id="progress-count">1 / 7</span></div></header>
-<section id="scene" class="scene"><div id="art"></div><div id="ui"></div><div id="toast" class="toast hidden"></div></section>
-<footer><div><button id="help">? <span data-t="help">HELP</span></button><button id="bag">✧ <span data-t="bag">BAG</span><b id="bag-count">0</b></button></div><div><button id="back" data-t="back">BACK</button><button id="next" class="primary" data-t="next">NEXT</button></div></footer></main><div id="modal"></div><script src="site.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#95D2EC">
+  <title>Retal's Little Birthday World</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="language" class="language-screen">
+    <div class="language-card">
+      <span class="decoration">୨ৎ</span>
+      <p class="eyebrow">A LITTLE WORLD MADE FOR YOU</p>
+      <h1>Choose your language</h1>
+      <p>اختاري اللغة التي تفضلينها</p>
+      <button onclick="chooseLanguage('en')">English</button>
+      <button onclick="chooseLanguage('ar')">العربية</button>
+    </div>
+  </div>
+
+  <main id="game" class="hidden">
+    <header class="hud">
+      <div class="hud-top">
+        <span id="stage-no">01 / 07</span>
+        <strong id="stage-title">THE ENTRANCE</strong>
+        <button id="lang">AR / EN</button>
+      </div>
+      <div class="progress-track">
+        <div id="progress"></div>
+      </div>
+    </header>
+
+    <section id="scene">
+      <div id="art"></div>
+      <div id="ui"></div>
+    </section>
+
+    <div id="toast" class="hidden"></div>
+    <div id="modal"></div>
+
+    <footer class="controls">
+      <button id="help">HELP</button>
+      <button id="bag">BAG <span id="bag-count">0</span></button>
+      <button id="back">BACK</button>
+      <button id="next">NEXT</button>
+      <button id="restart">RESTART</button>
+    </footer>
+  </main>
+
+  <script src="site.js"></script>
+</body>
+</html>
