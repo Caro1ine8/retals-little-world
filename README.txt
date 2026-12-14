@@ -1,12 +1,7 @@
-Retal's Little World — starter files
+RETAL'S LITTLE BIRTHDAY WORLD — REBUILT VERSION
 
-Files included:
-- index.html
-- style.css
-- site.js
-- content.json
-- README.txt
+Upload index.html, style.css, site.js and content.json directly into the root of the GitHub repository, replacing the old files.
 
-Upload all five files directly into the root of the GitHub repository (not the ZIP and not an extra folder).
+Includes seven distinct scenes, custom inline vector illustrations, English/Arabic language switch, saved progress and language selection, navigation, cake interaction, five hidden stars, three gift boxes, three retryable challenges, help dialog, inventory, pause scene and final envelope/letter placeholder.
 
-Important: this is still an early starter build, not the finished birthday website. The final letter/photo and several polished game details are still placeholders and will be completed before publishing.
+The final personal photo and exact letter text are placeholders until provided. No external artwork files are needed.
